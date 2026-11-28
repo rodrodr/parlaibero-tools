@@ -10,9 +10,9 @@ into a local [DuckDB](https://duckdb.org) database and exposes tools to search, 
 Nothing is sent anywhere: the only requests are plain GETs to Dataverse and, for the word network, to the
 Diarios Explorer's site for its expression tables.
 
-**New here?** The [tutorial](https://rodrodr.github.io/parlaibero-tools/#en) follows four complete studies, from the
+**New here?** The [tutorial](https://tools.parlaibero.es/#en) follows four complete studies, from the
 first request to the checks that change the conclusion, with real results, and has a card for each of the 34 tools
-([en español](https://rodrodr.github.io/parlaibero-tools/#es)).
+([en español](https://tools.parlaibero.es/#es)).
 
 ## Install
 
@@ -124,7 +124,7 @@ then use `parlaibero-mcp` as the command.
 | `library_edit` | add or remove interventions (by id or by a query), or attach a note and tags; removed ones stay out when the library is rebuilt |
 | `library_combine` | union, intersection or difference of two libraries |
 | `library_rebuild` | after downloading a new edition: run the definitions again, find hand-added items and notes again by their text, report what came in and what was lost |
-| `library_export` · `library_import` | for the [Diarios Explorer](https://rodrodr.github.io/parlaibero-explorer/): **one `.2replib` per country** (the explorer holds one country at a time) plus an index (`.parlaibero-biblioteca.json`) that rebuilds the comparative library; optionally the items with metadata as CSV or Parquet. Importing checks every item (row → intervention → date and speaker) and reports what does not match |
+| `library_export` · `library_import` | for the [Diarios Explorer](https://explora.parlaibero.es/): **one `.2replib` per country** (the explorer holds one country at a time) plus an index (`.parlaibero-biblioteca.json`) that rebuilds the comparative library; optionally the items with metadata as CSV or Parquet. Importing checks every item (row → intervention → date and speaker) and reports what does not match |
 | `delete` | `library_delete` (asks for `confirm=true`) |
 
 Every analysis tool takes **`library=`** to work inside one; `distinctive_words` also compares a library

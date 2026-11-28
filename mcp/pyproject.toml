@@ -26,7 +26,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://rodrodr.github.io/parlaibero/"
+Homepage = "https://parlaibero.es/"
 Repository = "https://github.com/rodrodr/parlaibero-tools"
 Data = "https://dataverse.harvard.edu/dataverse/parlaibero"
 

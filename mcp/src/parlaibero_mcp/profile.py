@@ -47,7 +47,7 @@ class Profile:
     # the explorer's corpus name for a dataset (its libraries are kept under that name)
     explorer_corpus: Callable[[str], str] = lambda code: f"Diarios_{code}"
     explorer_name: str = "Diarios Explorer"
-    explorer_url: str = "https://rodrodr.github.io/parlaibero-explorer/"
+    explorer_url: str = "https://explora.parlaibero.es/"
     # extra checks or tables after a dataset is imported: hook(con, code, folder)
     after_import: Callable | None = None
     package: str = "parlaibero-mcp"

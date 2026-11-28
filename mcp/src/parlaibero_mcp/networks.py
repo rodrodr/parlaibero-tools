@@ -1471,7 +1471,7 @@ def _write_mention_outputs(out_dir: Path, stem: str, res: dict, formats, overwri
 
 # The multi-word expressions of each corpus are detected once, over the whole country, by the Diarios Explorer
 # (tools/expresiones_precalculadas.py) and published next to its page; they are valid for one dataset version.
-EXPRESSIONS_URL = "https://rodrodr.github.io/parlaibero-explorer/expresiones/"
+EXPRESSIONS_URL = "https://explora.parlaibero.es/expresiones/"
 EXPRESSIONS_VERSION = 2               # VERSION of the explorer's engine/expresiones.js that cooccurrence.py ports
 _EXPRESSIONS: dict[str, tuple] = {}
 DEVIATIONS = [

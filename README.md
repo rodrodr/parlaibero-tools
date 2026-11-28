@@ -49,7 +49,7 @@ Después basta con pedirlo en lenguaje natural: *«descarga El Salvador y dime q
 de seguridad desde 2019»*, *«¿cuánto se menciona la corrupción en el Congreso peruano por
 década?»*, *«compara el peso de las diputadas en el habla de España y Portugal»*.
 
-**¿Por dónde empezar?** El [tutorial](https://rodrodr.github.io/parlaibero-tools/) recorre cuatro estudios completos
+**¿Por dónde empezar?** El [tutorial](https://tools.parlaibero.es/) recorre cuatro estudios completos
 (la difusión de una palabra, la reacción a la pandemia, la voz de las diputadas frente a su peso en la cámara y los
 marcos de la reforma de las pensiones en Brasil) con sus peticiones, resultados reales y comprobaciones, y una ficha de
 cada una de las 34 herramientas. Está en español e inglés; el texto fuente está en [`docs/tutorial/`](docs/tutorial/).
@@ -78,7 +78,7 @@ hay en cada parte antes de comparar: tamaño, fechas, oradores, peso de la presi
 turnos largos, años demasiado escasos. `library_edit`, `library_combine` y `library_rebuild`
 (tras una edición nueva) la afinan.
 
-`library_export` la escribe para el [Diarios Explorer](https://rodrodr.github.io/parlaibero-explorer/)
+`library_export` la escribe para el [Diarios Explorer](https://explora.parlaibero.es/)
 como **un archivo `.2replib` por país**, porque el explorador trabaja con un país a la vez, más un
 índice que permite a `library_import` reconstruir la biblioteca comparada. ⚠ Cada archivo se
 importa en el explorador **con el CSV de su país cargado**: el explorador no comprueba de qué país
@@ -160,7 +160,7 @@ This repository provides:
   (Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI…) search, count and read them. Install it
   in Claude Code with
   `claude mcp add parlaibero -s user -- uvx parlaibero-mcp`.
-  See [`mcp/README.md`](mcp/README.md) for other clients, and the [tutorial](https://rodrodr.github.io/parlaibero-tools/#en)
+  See [`mcp/README.md`](mcp/README.md) for other clients, and the [tutorial](https://tools.parlaibero.es/#en)
   for four complete studies with real requests, results and checks, and a card for each tool.
 - **[`skills/`](skills/), the 21 `diaries-*` Claude Code skills** and their Python code: the
   pipeline that turned session diaries (PDF/HTML) into the corpus, from OCR to the canonical
