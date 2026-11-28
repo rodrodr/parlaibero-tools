@@ -66,7 +66,8 @@ def search_regex(pattern: str, regex: bool = False, whole_word: bool = False) ->
 
 
 def parse_terms(terms: str | list[str]) -> list[dict]:
-    """'a, b+c, d*' → [{label, variants:[...]}]. Commas separate series; + sums variants."""
+    """'a, b+c, d*' → [{label, variants:[...]}]. Commas separate series; + joins variants into one
+    series, counted once per occurrence however many of them match it (analysis._series_count_rx)."""
     items = terms if isinstance(terms, list) else [t for t in terms.split(",")]
     out = []
     for item in items:

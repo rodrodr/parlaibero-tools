@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.6.2 · 2026-11-27 · publicada en PyPI
+
+A fix: text matched by several `+` variants was counted once per variant. A patch release, so that luz-mcp's
+pin (`>=0.6.1,<0.7`) takes it.
+
+- **The bug.** `term_frequency`, `term_counter`, `ngram_viewer` when it scans the text (phrases; single words
+  with a filter the word table cannot serve: party, deputy, chair, turn length, library, a date inside a year,
+  `measure=interventions_pct`) and `library_create`'s `min_occurrences` counted each variant
+  of a series on its own and added the counts. Matching ignores case and accents, so accent twins are one
+  variant: on Spain 2003-2025, `cambio climático` gave 4,885 occurrences and `cambio climático+cambio climatico`
+  gave 9,770, with the same 2,466 interventions. A prefix also counted again the forms it covers
+  (`corrupc*+corrupción`), and a phrase the variants that overlap it (`reforma da previdência+previdência
+  social` on «reforma da previdência social»). Single words served from the precomputed table (`ngram_viewer`
+  without those filters) were already right, and so were the interventions using a term and its first and last
+  use. Library membership with `min_occurrences` ≥ 2 was not: an intervention could reach the threshold by
+  counting one stretch twice.
+- **Libraries built with 0.6.1** whose terms overlap (accent twins, a prefix and a form it covers, overlapping
+  phrases) and whose `min_occurrences` is 2 or more can lose interventions on `library_rebuild`: those that only
+  reached the threshold through the double count. The tutorial's `previdencia` library goes from 3,126 to 3,048.
+- **The fix.** One RE2 alternation per series over the normalised text, counted once: variants that fold to
+  the same tokens are merged, and at a given place the variant with more tokens wins. The prefilter keeps one
+  `regexp_matches` per distinct variant. Each row is normalised once instead of once per variant.
+- **The descriptions** of `Terms`, `term_frequency`'s `pattern` and `library_create`'s `terms` no longer say that
+  `+` sums. They say that accent variants are not needed and that text matched by several variants counts once:
+  an assistant added the unaccented form because nothing told it matching already ignores accents.
+- Tests: `tests/test_variant_overlap.py` (accent twins, a prefix over an exact form in either order, a phrase over
+  a word that starts it, through the four tools and both paths of `ngram_viewer`; the six that go through the
+  tools fail on 0.6.1). The tests' regex helpers use `duckdb.execute` instead of `duckdb.sql(...).fetchone()`:
+  relations lost `fetchone()` in duckdb 2.0, which a fresh install resolves. The suite passes on duckdb 1.5.6
+  (the lock) and on 2.0.1, the version users get.
+
 ## 0.6.1 · 2026-10-27
 
 Reading the themes of a word network, in three tools: the engine prepares the evidence, checks the reading and

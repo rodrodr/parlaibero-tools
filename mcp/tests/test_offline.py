@@ -43,18 +43,19 @@ def test_document_filenames():
 ])
 def test_search_regex_matches_in_duckdb(pattern, text, hit):
     rx = search_regex(pattern)
-    assert duckdb.sql("SELECT regexp_matches(?, ?)", params=[text, rx]).fetchone()[0] is hit
+    # duckdb.execute, not duckdb.sql: relations lost fetchone() in duckdb 2.0, which a fresh install resolves
+    assert duckdb.execute("SELECT regexp_matches(?, ?)", [text, rx]).fetchone()[0] is hit
 
 
 @pytest.mark.parametrize("text,hit", [("la nación.", True), ("nacional", False), ("nación", True)])
 def test_whole_word(text, hit):
     rx = search_regex("nacion", whole_word=True)
-    assert duckdb.sql("SELECT regexp_matches(?, ?)", params=[text, rx]).fetchone()[0] is hit
+    assert duckdb.execute("SELECT regexp_matches(?, ?)", [text, rx]).fetchone()[0] is hit
 
 
 def _exact(variant: str, text: str) -> int:
-    return duckdb.sql(f"SELECT len(regexp_extract_all({_NORM}, ?)) FROM (SELECT ? AS text)",
-                      params=[_variant_count_rx(variant), text]).fetchone()[0]
+    return duckdb.execute(f"SELECT len(regexp_extract_all({_NORM}, ?)) FROM (SELECT ? AS text)",
+                          [_variant_count_rx(variant), text]).fetchone()[0]
 
 
 @pytest.mark.parametrize("variant,text,n", [

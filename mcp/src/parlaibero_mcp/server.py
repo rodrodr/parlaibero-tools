@@ -188,9 +188,11 @@ DateTo = Annotated[str | None, Field(description="YYYY or YYYY-MM-DD (inclusive)
 Party = Annotated[str | None, Field(description="Party label as an ILIKE pattern, e.g. 'PSOE' or '%Frente%'")]
 Sex = Annotated[Literal["M", "F"] | None, Field(description="Speaker's sex (linked deputies only)")]
 SpeechOnly = Annotated[bool, Field(description="Only rows with dm_speech = 1 (recommended)")]
-Terms = Annotated[str, Field(description="Comma-separated series; '+' sums variants into one series "
+Terms = Annotated[str, Field(description="Comma-separated series; '+' joins variants into one series "
                                          "('corrupción+corrupção'); '*' ends a prefix ('democrati*'). "
-                                         "Whole words, case- and accent-insensitive.")]
+                                         "Whole words, case- and accent-insensitive: do not add accent or "
+                                         "case variants ('cambio climatico' is already 'cambio climático'). "
+                                         "A stretch of text matched by several variants counts once.")]
 ExcludeChair = Annotated[bool, Field(description="Leave out the presiding officer's turns (procedural "
                                                  "speech: giving the floor, calling votes)")]
 MaxTurnWords = Annotated[int | None, Field(ge=100, description="Leave out turns longer than this many "
@@ -416,7 +418,9 @@ def get_session(
 
 @mcp.tool(annotations=READ)
 def term_frequency(
-    pattern: Annotated[str, Field(description="Word or phrase; '+' sums variants, '*' ends a prefix")],
+    pattern: Annotated[str, Field(description="Word or phrase; '+' joins variants, '*' ends a prefix. Whole "
+                                              "words, case- and accent-insensitive (no need to add accent "
+                                              "variants); text matched by several variants counts once")],
     by: Annotated[Literal[tuple(analysis.GROUPS)], Field(description="Grouping dimension")] = "year",  # type: ignore[valid-type]
     countries: Countries = None,
     library: Library = None,
@@ -626,7 +630,9 @@ def library_create(
     countries: Annotated[list[str], Field(description="ISO2 codes of the chambers it takes (one or several)")],
     terms: Annotated[str | None, Field(description="An intervention enters if it uses ANY of these: comma- or "
                                                    "'+'-separated, '*' ends a prefix, whole words, case- and "
-                                                   "accent-insensitive. Give Spanish AND Portuguese forms when "
+                                                   "accent-insensitive (no need to add accent variants; text "
+                                                   "matched by several counts once toward min_occurrences). "
+                                                   "Give Spanish AND Portuguese forms when "
                                                    "BR or PT are in ('corrupción+corrupção')")] = None,
     regex: Annotated[bool, Field(description="terms is one RE2 regular expression")] = False,
     min_occurrences: Annotated[int, Field(ge=1, le=100, description="Times the terms must appear in the "

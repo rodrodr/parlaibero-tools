@@ -92,7 +92,7 @@ then use `parlaibero-mcp` as the command.
 
 | tool | what it does |
 |---|---|
-| `ngram_viewer` | Google Books Ngram-style series: several words or phrases at once (`,` separates series, `+` sums variants, `*` ends a prefix), per million words, raw counts or % of interventions, optional smoothing, one line per country if wanted. Every point carries its base (words, sessions) and low-base years are flagged. Can write the chart as **`.svg`** (figure for a paper or slide) or **`.html`** (hover read-out, dark mode, data table) |
+| `ngram_viewer` | Google Books Ngram-style series: several words or phrases at once (`,` separates series, `+` joins variants, `*` ends a prefix), per million words, raw counts or % of interventions, optional smoothing, one line per country if wanted. Every point carries its base (words, sessions) and low-base years are flagged. Can write the chart as **`.svg`** (figure for a paper or slide) or **`.html`** (hover read-out, dark mode, data table) |
 | `term_counter` | totals for one or more terms: occurrences, interventions, sessions, speakers, by sex and party with per-million rates, and the **first and last use in each country** |
 | `term_frequency` | one term grouped by year, decade, country, legislature, party, sex, speaker, session type or session (`by='session'` shows where a term concentrates — a way to date an event in each chamber) |
 
@@ -191,7 +191,10 @@ period, and the tools say so.
 
 A word is a run of letters, digits or combining marks. Counts are whole-word, case- and
 accent-insensitive (`nacion` = `Nación`), so `corrupción` does not count `anticorrupción` — add
-it as a variant (`corrupción+anticorrupción`) if you want both. `n_words`, the precomputed word
+it as a variant (`corrupción+anticorrupción`) if you want both. Accent and case variants are never
+needed (`cambio climatico` is already `cambio climático`), and a stretch of text matched by several
+variants counts once: `corrupc*+corrupción` counts the same as `corrupc*` (up to 0.6.1 it counted such
+stretches once per variant). `n_words`, the precomputed word
 table and every tool use this same definition, so their figures add up. Single words are served
 from a precomputed table (instant); phrases and filters by party or deputy scan the text (seconds).
 

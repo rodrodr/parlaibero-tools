@@ -186,8 +186,8 @@ _NORM = (r"('  ' || array_to_string(regexp_extract_all(strip_accents(lower(text)
          r"|| '  ')")
 
 
-def _variant_count_rx(variant: str) -> str:
-    """RE2 over the normalised text ('  tok  tok  '): one match per whole-token occurrence."""
+def _variant_count_body(variant: str) -> str:
+    """The folded tokens of a variant as RE2 over the normalised text, without the outer spaces."""
     parts = []
     for w in variant.split():
         star = w.endswith("*")
@@ -196,17 +196,42 @@ def _variant_count_rx(variant: str) -> str:
             raise ValueError(f"'{variant}' contains no letters or digits")
         body = "  ".join(re.escape(x) for x in t)
         parts.append(body + (r"[\pL\pN]*" if star else ""))
-    return " " + "  ".join(parts) + " "
+    return "  ".join(parts)
+
+
+def _variant_count_rx(variant: str) -> str:
+    """RE2 over the normalised text ('  tok  tok  '): one match per whole-token occurrence."""
+    return " " + _variant_count_body(variant) + " "
+
+
+def _series_count_rx(variants: list[str]) -> str:
+    """ONE RE2 for a whole series, so that a stretch of text matched by several variants counts once.
+
+    Matching ignores case and accents, so 'cambio climático' and 'cambio climatico' are the same
+    variant, and 'corrupc*' already covers 'corrupción': summing one count per variant counted those
+    stretches twice (up to 0.6.1). Variants that fold to the same tokens are merged, and the rest go
+    into one alternation. RE2 takes the leftmost match and, at the same start, the first alternative;
+    alternatives with more tokens come first, so a phrase wins over a shorter variant that starts it
+    ('reforma da previdência' over 'reforma'). At a given start, alternatives with the same number of
+    tokens cover the same tokens, so the order among them changes nothing. Two variants that overlap
+    without sharing their start ('a b' and 'b c' in 'a b c') count once, from the leftmost."""
+    bodies = list(dict.fromkeys(_variant_count_body(v) for v in variants))
+    bodies.sort(key=lambda b: -b.count("  "))          # more tokens first; stable for the rest
+    return " " + (bodies[0] if len(bodies) == 1 else "(?:" + "|".join(bodies) + ")") + " "
 
 
 def _series_sql(variants: list[str], params: list) -> tuple[str, str, list]:
-    """(prefilter condition, occurrence expression, occurrence params) for a series of summed
-    variants. The prefilter params are appended to `params`. One regexp_matches per variant joined
-    with OR: a single RE2 alternation of accent-tolerant classes is ~60× slower (38 s vs 0.6 s)."""
-    cond = "(" + " OR ".join("regexp_matches(text, ?)" for _ in variants) + ")"
-    params.extend(search_regex(v, whole_word=True) for v in variants)
-    occ = " + ".join(f"len(regexp_extract_all({_NORM}, ?))" for _ in variants)
-    return cond, occ, [_variant_count_rx(v) for v in variants]
+    """(prefilter condition, occurrence expression, occurrence params) for a series of variants,
+    counted once per occurrence however many variants match it (_series_count_rx). The prefilter
+    params are appended to `params`. The prefilter is one regexp_matches per distinct variant joined
+    with OR: a single RE2 alternation of accent-tolerant classes over the raw text is ~60× slower
+    (38 s vs 0.6 s). The count runs on the normalised text, where an alternation of plain tokens is
+    cheap, and normalises each row once instead of once per variant."""
+    pre = list(dict.fromkeys(search_regex(v, whole_word=True) for v in variants))
+    cond = "(" + " OR ".join("regexp_matches(text, ?)" for _ in pre) + ")"
+    params.extend(pre)
+    occ = f"len(regexp_extract_all({_NORM}, ?))"
+    return cond, occ, [_series_count_rx(variants)]
 
 
 # ── ngram viewer ──────────────────────────────────────────────────────────────
@@ -933,5 +958,6 @@ def term_frequency(pattern: str, f: Filters, by: str = "year", max_rows: int = 3
     rows = _q(sql, pre + occ_params + p, max_rows=max_rows)
     return {"term": s["label"], "variants": s["variants"], "by": by, "filters": _filters_dict(f),
             "rows": [{k: store.jsonable(v) for k, v in r.items()} for r in rows],
-            "note": "Whole-word, case- and accent-insensitive; '+' sums variants, '*' ends a prefix.",
+            "note": "Whole-word, case- and accent-insensitive; '+' joins variants, and text matched by several "
+                    "variants counts once; '*' ends a prefix.",
             "datasets": _versions(_scope(f))}
