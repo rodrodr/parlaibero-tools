@@ -243,9 +243,9 @@ def feminicidio():
               num(v["occurrences"], 0, lang), num(v["per_million_words"], 2, lang)] for k, v in bs.items()], right=(1, 2))
 
     # Spain and Portugal: the words they use instead
-    lab = {"violencia de género+violência de género": ("género", "gender"),
-           "violência doméstica+violencia doméstica": ("doméstica", "domestic"),
-           "feminicidio+feminicídio": ("feminicidio", "femicide")}
+    lab = {"violencia de género": ("género", "gender"),          # accents do not count: also «violência de género»
+           "violencia doméstica": ("doméstica", "domestic"),
+           "feminicidio": ("feminicidio", "femicide")}
     ib = J("A7_iberia")["series"]
     colors = {("ES", 0): "c1", ("ES", 1): "c3", ("PT", 0): "c2", ("PT", 1): "c4"}
     keep = []

@@ -80,7 +80,7 @@ brings, but by how many of those it brings answer the question.
 >
 > *The agent uses* `term_counter` (`terms="migrante*, migraci*, migratori*, inmigra*, refugiad*, desplazad*, venezolan*+venezuela"`,
 > `countries=["CO", "PE", "EC", "CL"]`, `date_from="2015-01-01"`). Commas separate terms that are counted apart; the
-> `+` sign adds variants into a single term.
+> `+` sign joins variants into a single term, and a passage that several of them find counts once.
 
 <!-- table:bib_terminos -->
 | Term | Chile | Colombia | Ecuador | Peru | Interventions (all four) |

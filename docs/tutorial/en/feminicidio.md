@@ -24,41 +24,43 @@ would chain them, and at each step a check before believing the result.
 ## 1. How many times and since when
 
 The three forms count as a single term: *feminicidio*, *femicidio* (the form used in the debates of Guatemala,
-Argentina, Panama or Uruguay) and *feminicídio* in Portuguese. Turns over 10,000 words, nearly always documents read on
-the floor, are left out.
+Argentina, Panama or Uruguay) and *feminicídio* in Portuguese. In the call, the `+` sign joins the variants of a term,
+and each use counts once even when several of them find it. The accent is not needed: searches ignore accents and case,
+so *feminicidio* already finds *feminicídio*. Turns over 10,000 words, nearly always documents read on the floor, are
+left out.
 
 > **Ask:** "How many times has *feminicidio*, *femicidio* or *feminicídio* been said in each parliament, and when was it
 > first said? Leave out turns over 10,000 words."
 >
-> *The agent uses* `term_counter` (`terms="feminicidio+feminicídio+femicidio"`, `max_turn_words=10000`).
+> *The agent uses* `term_counter` (`terms="feminicidio+femicidio"`, `max_turn_words=10000`).
 
 <!-- viz:fem_primeros -->
 <!-- table:fem_primeros -->
 | Country | First use | Party | Corpus from | Uses | Peak year (per million) | Session with most uses (uses) |
 |---|---|---|---|---:|---|---|
-| Costa Rica | 2001-07-24 | FUERZA DEMOCRÁTICA | 1994 | 502 | 2024 (45.5) | 2021-03-08 (32) |
-| Dominican Rep. | 2002-11-21 | PLD | 2001 | 240 | 2021 (83.0) | 2013-06-25 (40) |
-| Panama | 2002-12-10 | ARN | 1996 | 435 | 2013 (80.9) | 2013-10-17 (71) |
-| Mexico | 2003-09-01 | PRD | 1988 | 5,737 | 2020 (196.6) | 2020-02-18 (144) |
-| Guatemala | 2004-07-07 | URNG MAIZ | 2000 | 306 | 2008 (87.6) | 2008-04-09 (46) |
-| Chile | 2005-01-06 | PPD | 1990 | 1,189 | 2023 (59.2) | 2023-04-18 (129) |
-| Spain | 2005-03-17 | PSOE | 1977 | 23 | 2022 (1.4) | 2021-06-15 (4) |
-| Peru | 2007-09-06 | AP | 1995 | 1,499 | 2011 (101.0) | 2011-12-01 (218) |
-| Uruguay | 2008-03-05 | Partido Nacional | 1985 | 290 | 2017 (61.2) | 2017-09-12 (78) |
-| Portugal | 2008-10-01 | BE | 1976 | 24 | 2024 (3.3) | 2024-12-18 (4) |
-| Colombia | 2008-11-25 | MIRA | 2000 | 806 | 2023 (148.6) | 2023-12-13 (172) |
-| Argentina | 2010-05-04 | (not linked) | 1983 | 262 | 2018 (50.1) | 2012-04-18 (44) |
-| Brazil | 2011-04-28 | PPS | 2003 | 4,056 | 2024 (106.5) | 2021-05-18 (160) |
-| Ecuador | 2011-11-16 | MPAIS | 1979 | 999 | 2023 (115.2) | 2017-07-11 (94) |
-| Paraguay | 2016-05-25 | Avanza País | 1988 | 164 | 2023 (57.6) | 2023-08-30 (34) |
-| El Salvador | 2018-06-21 | (not linked) | 2018 | 264 | 2023 (79.8) | 2023-02-21 (130) |
+| Costa Rica | 2001-07-24 | FUERZA DEMOCRÁTICA | 1994 | 465 | 2024 (39.2) | 2021-03-08 (31) |
+| Dominican Rep. | 2002-11-21 | PLD | 2001 | 121 | 2021 (41.5) | 2013-06-25 (20) |
+| Panama | 2002-12-10 | ARN | 1996 | 408 | 2013 (71.1) | 2013-10-17 (62) |
+| Mexico | 2003-09-01 | PRD | 1988 | 2,877 | 2020 (98.3) | 2020-02-18 (72) |
+| Guatemala | 2004-07-07 | URNG MAIZ | 2000 | 243 | 2008 (63.6) | 2008-04-09 (43) |
+| Chile | 2005-01-06 | PPD | 1990 | 1,183 | 2023 (59.2) | 2023-04-18 (129) |
+| Spain | 2005-03-17 | PSOE | 1977 | 12 | 2022 (0.7) | 2021-06-15 (2) |
+| Peru | 2007-09-06 | AP | 1995 | 751 | 2011 (50.5) | 2011-12-01 (109) |
+| Uruguay | 2008-03-05 | Partido Nacional | 1985 | 263 | 2017 (56.3) | 2017-09-12 (72) |
+| Portugal | 2008-10-01 | BE | 1976 | 16 | 2024 (1.6) | 2019-06-21 (3) |
+| Colombia | 2008-11-25 | MIRA | 2000 | 405 | 2023 (74.8) | 2023-12-13 (86) |
+| Argentina | 2010-05-04 | (not linked) | 1983 | 254 | 2018 (50.1) | 2012-04-18 (41) |
+| Brazil | 2011-04-28 | PPS | 2003 | 2,036 | 2024 (53.3) | 2021-05-18 (80) |
+| Ecuador | 2011-11-16 | MPAIS | 1979 | 886 | 2023 (109.2) | 2024-05-28 (80) |
+| Paraguay | 2016-05-25 | Avanza País | 1988 | 82 | 2023 (28.8) | 2023-08-30 (17) |
+| El Salvador | 2018-06-21 | (not linked) | 2018 | 133 | 2023 (40.4) | 2023-02-21 (66) |
 <!-- /table -->
 
-In all, 16,796 uses in 5,182 interventions from 2,260 sittings, spoken by 2,103 speakers. Mexico accounts for 5,737
-and Brazil for 4,056: between the two, more than half. The order of arrival begins in Central America and Mexico
+In all, 10,135 uses in 5,182 interventions from 2,260 sittings, spoken by 2,103 speakers. Mexico accounts for 2,877
+and Brazil for 2,036: between the two, almost half. The order of arrival begins in Central America and Mexico
 (Costa Rica in 2001, the Dominican Republic and Panama in 2002, Mexico in 2003, Guatemala in 2004) and ends with Brazil
 and Ecuador (2011) and Paraguay (2016). In Spain and Portugal the word appears early, in 2005 and 2008, but is hardly
-used: 23 and 24 times in twenty years.
+used: 12 and 16 times in twenty years.
 
 > [!WARNING]
 > `term_counter` gives the first use **in the corpus**, not in the country. El Salvador's corpus begins in May 2018,
@@ -72,7 +74,7 @@ used: 23 and 24 times in twenty years.
 > **Ask:** "Plot the frequency per million words, year by year from 2000, one panel per country, with a three-year
 > moving average and without the long turns."
 >
-> *The agent uses* `ngram_viewer` (`terms="feminicidio+feminicídio+femicidio"`, `split_by_country=true`,
+> *The agent uses* `ngram_viewer` (`terms="feminicidio+femicidio"`, `split_by_country=true`,
 > `smoothing=1`, `date_from="2000"`, `max_turn_words=10000`). With `chart_path` it also draws the chart as an SVG.
 
 !['femicide' in six parliaments: the SVG that ngram_viewer draws](../img/feminicidio_en.svg)
@@ -81,32 +83,32 @@ used: 23 and 24 times in twenty years.
 <!-- table:fem_paneles -->
 | Country | 2005 | 2010 | 2015 | 2020 | 2025 |
 |---|---:|---:|---:|---:|---:|
-| Costa Rica | 2.2 | 1.7 | 4.2 | 18.0 | 32.8 |
-| Dominican Rep. | 1.6 | 7.0 | 18.4 | 35.0 | 26.9 |
-| Panama | 0.0 | 1.9 | 13.8 | 10.9 | 25.3 |
-| Mexico | 8.8 | 10.2 | 35.1 | 119.7 | 70.8 |
-| Guatemala | 4.5 | 8.7 | 8.4 | 6.5 | 5.8 |
-| Chile | 0.8 | 8.0 | 2.7 | 27.0 | 11.6 |
-| Spain | 0.1 | 0.0 | 0.2 | 0.5 | 0.3 |
-| Peru | 0.0 | 36.6 | 21.6 | 35.8 | 5.0 |
-| Uruguay | 0.0 | 0.6 | 1.4 | 9.1 | 2.7 |
-| Portugal | 0.0 | 0.0 | 0.0 | 0.9 | 2.5 |
-| Colombia | 0.0 | 0.3 | 19.6 | 6.3 | 31.4 |
-| Argentina | 0.0 | 2.5 | 5.4 | 4.8 | 4.1 |
-| Brazil | 0.0 | 0.0 | 21.4 | 53.2 | 84.2 |
-| Ecuador | 0.0 | 0.2 | 8.0 | 9.6 | 46.1 |
-| Paraguay | — | — | 3.1 | 5.5 | 27.1 |
-| El Salvador | — | — | — | 7.1 | 5.0 |
+| Costa Rica | 2.2 | 1.7 | 3.1 | 17.2 | 28.9 |
+| Dominican Rep. | 0.8 | 3.5 | 9.2 | 17.5 | 13.5 |
+| Panama | 0.0 | 1.5 | 13.6 | 10.7 | 24.8 |
+| Mexico | 4.4 | 5.2 | 17.7 | 60.0 | 35.4 |
+| Guatemala | 2.2 | 8.4 | 8.4 | 6.2 | 5.6 |
+| Chile | 0.8 | 8.0 | 2.7 | 26.8 | 11.6 |
+| Spain | 0.1 | 0.0 | 0.1 | 0.3 | 0.1 |
+| Peru | 0.0 | 18.3 | 10.8 | 17.9 | 2.5 |
+| Uruguay | 0.0 | 0.4 | 1.0 | 7.7 | 2.3 |
+| Portugal | 0.0 | 0.0 | 0.0 | 0.8 | 1.2 |
+| Colombia | 0.0 | 0.2 | 9.9 | 3.1 | 15.7 |
+| Argentina | 0.0 | 1.8 | 4.8 | 4.8 | 3.7 |
+| Brazil | 0.0 | 0.0 | 10.7 | 26.6 | 42.1 |
+| Ecuador | 0.0 | 0.2 | 7.4 | 9.1 | 38.6 |
+| Paraguay | — | — | 1.6 | 2.7 | 13.5 |
+| El Salvador | — | — | — | 3.6 | 2.5 |
 <!-- /table -->
 
 There are two shapes of curve. In Guatemala and Peru the word shoots up with a law and then falls: the debate is
 concentrated in a few sittings. In Mexico, Brazil, Colombia and Ecuador it grows steadily and stays: the word stops
 being the name of a bill and enters everyday vocabulary, in denunciations, condemnations and commemorations. Mexico
-reaches 119.7 uses per million words in 2020; Brazil is still rising in 2025 (84.2).
+reaches 60.0 uses per million words in 2020; Brazil is still rising in 2025 (42.1).
 
 > [!NOTE]
 > The moving average shifts the peaks. In Panama the smoothed curve peaks in 2014, but that year there were two uses:
-> the 140 are from 2013, the year of the bill seen in the next step. To date a peak, read each year's count (it is in
+> the 123 are from 2013, the year of the bill seen in the next step. To date a peak, read each year's count (it is in
 > the tooltip of each panel) or ask for `smoothing=0`. Years with a thin base (fewer than 250,000 words or ten sittings)
 > come out empty: the server flags them and they should not be read as a trend.
 
@@ -125,16 +127,16 @@ reaches 119.7 uses per million words in 2020; Brazil is still rising in 2025 (84
 <!-- table:fem_sesiones -->
 | Country | Sitting | What was debated | Uses | Interventions using it | Turns in the sitting |
 |---|---|---|---:|---:|---:|
-| Guatemala | 2008-04-09 | The Law against Femicide and other Forms of Violence against Women, passed in the sitting | 46 | 22 | 141 |
-| Peru | 2011-12-01 | An urgent Executive bill amending article 107 of the Penal Code; members' bills on femicide are merged into it | 218 | 60 | 357 |
-| Argentina | 2012-04-18 | A Penal Code reform on femicide, at the end of a sitting with other bills | 44 | 16 | 429 |
-| Panama | 2013-10-17 | The 'Femicide Bill', 75 articles long, alongside other items on the agenda | 71 | 25 | 263 |
-| Uruguay | 2017-09-12 | A bill that makes femicide a very special aggravating circumstance of homicide | 78 | 20 | 150 |
+| Guatemala | 2008-04-09 | The Law against Femicide and other Forms of Violence against Women, passed in the sitting | 43 | 22 | 141 |
+| Peru | 2011-12-01 | An urgent Executive bill amending article 107 of the Penal Code; members' bills on femicide are merged into it | 109 | 60 | 357 |
+| Argentina | 2012-04-18 | A Penal Code reform on femicide, at the end of a sitting with other bills | 41 | 16 | 429 |
+| Panama | 2013-10-17 | The 'Femicide Bill', 75 articles long, alongside other items on the agenda | 62 | 25 | 263 |
+| Uruguay | 2017-09-12 | A bill that makes femicide a very special aggravating circumstance of homicide | 72 | 20 | 150 |
 <!-- /table -->
 
 In all five countries, the sitting with the most uses is the one where the law was debated. This is the proof that the
 curve measures something real: the peaks are not transcription errors or documents read out, but the moment the
-chamber legislates. In Mexico, by contrast, the sitting with the most uses (144, in February 2020) does not reach 3% of
+chamber legislates. In Mexico, by contrast, the sitting with the most uses (72, in February 2020) does not reach 3% of
 the total: there the word is spread over hundreds of sittings.
 
 > [!TIP]
@@ -144,15 +146,15 @@ the total: there the word is spread over hundreds of sittings.
 
 ## 4. Who says the word
 
-`term_counter` already splits by sex: over the whole period, women deputies say *feminicidio* 42.52 times per million
-words and men deputies 4.41.
+`term_counter` already splits by sex: over the whole period, women deputies say *feminicidio* 24.79 times per million
+words and men deputies 2.77.
 
 <!-- table:fem_sexo_total -->
 |  | Uses | Per million words |
 |---|---:|---:|
-| Women deputies | 11,090 | 42.52 |
-| Men deputies | 4,569 | 4.41 |
-| Speakers not linked | 1,137 | 7.37 |
+| Women deputies | 6,465 | 24.79 |
+| Men deputies | 2,875 | 2.77 |
+| Speakers not linked | 795 | 5.16 |
 <!-- /table -->
 
 Does this happen in every parliament, or do the big ones drive it? The database's unigram table (words by country,
@@ -213,24 +215,24 @@ violence against women was held in other terms.
 > **Ask:** "In Spain and Portugal it hardly appears. What terms do they use? Compare *violencia de género* and
 > *violencia doméstica*, in both languages, since 1996."
 >
-> *The agent uses* `ngram_viewer` (`terms="violencia de género+violência de género, violência doméstica+violencia
-> doméstica, feminicidio+feminicídio"`, `countries=["ES","PT"]`, `split_by_country=true`). The comma separates terms;
-> the `+` sign adds up the variants of a single term.
+> *The agent uses* `ngram_viewer` (`terms="violencia de género, violencia doméstica, feminicidio"`,
+> `countries=["ES","PT"]`, `split_by_country=true`). The comma separates terms, which are counted apart. Each term
+> serves for both languages, because accents do not count: *violencia doméstica* also finds *violência doméstica*.
 
 <!-- viz:fem_iberia -->
 <!-- table:fem_iberia -->
 | Series | 1998 | 2002 | 2006 | 2010 | 2014 | 2018 | 2022 | 2025 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ES · gender | 2.6 | 44.8 | 175.5 | 138.1 | 204.1 | 261.3 | 140.4 | 118.6 |
-| PT · gender | 0.0 | 0.0 | 6.7 | 3.0 | 8.8 | 11.5 | 9.2 | 17.3 |
-| ES · domestic | 24.2 | 57.5 | 17.7 | 8.5 | 8.0 | 4.7 | 2.3 | 2.3 |
-| PT · domestic | 6.9 | 20.0 | 62.0 | 72.5 | 88.8 | 216.8 | 195.6 | 248.9 |
+| ES · gender | 1.3 | 22.4 | 87.8 | 69.0 | 102.0 | 130.6 | 70.2 | 59.3 |
+| PT · gender | 0.0 | 0.0 | 3.3 | 1.5 | 4.4 | 5.7 | 4.6 | 8.7 |
+| ES · domestic | 12.1 | 28.7 | 8.8 | 4.2 | 4.0 | 2.4 | 1.1 | 1.1 |
+| PT · domestic | 3.4 | 10.0 | 31.0 | 36.2 | 44.4 | 108.4 | 97.8 | 124.4 |
 <!-- /table -->
 
 The two parliaments chose different words. In the Spanish Congress, *violencia de género* [gender violence] goes from
-2.6 uses per million in 1998 to 175.5 in 2006 and displaces *violencia doméstica* [domestic violence], which falls from
-57.5 to under 3. In the Assembleia da República the term is *violência doméstica*, which reaches 248.9 in 2025, while
-*violência de género* never goes above 20. An international comparison with a single term measures each country's
+1.3 uses per million in 1998 to 87.8 in 2006 and displaces *violencia doméstica* [domestic violence], which falls from
+28.7 to just over 1. In the Assembleia da República the term is *violência doméstica*, which reaches 124.4 in 2025, while
+*violência de género* never goes above 9. An international comparison with a single term measures each country's
 vocabulary, not its attention to the problem.
 
 ## 6. What goes with the word

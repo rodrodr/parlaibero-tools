@@ -30,7 +30,7 @@ store.LOG_DISABLED = False
 
 ALL = ["AR", "BR", "CL", "CO", "CR", "DO", "EC", "ES", "GT", "MX", "PA", "PE", "PT", "PY", "SV", "UY"]
 SPANISH = [c for c in ALL if c not in ("BR", "PT")]
-FEM = "feminicidio+feminicídio+femicidio"
+FEM = "feminicidio+femicidio"                 # accents do not count: «feminicidio» also finds «feminicídio»
 LEFT_RIGHT = {"esquerda": ["PT", "PSOL", "PCdoB", "PDT", "PSB", "REDE"],
               "direita": ["PSL", "PL", "PR", "PP", "DEM", "PSC", "PRB", "REPUBLICANOS", "NOVO", "PTB", "PATRIOTA"]}
 INSTITUTIONS = [
@@ -207,8 +207,8 @@ STEPS = [
     *[(f"A5_session_{s}", "get_session", {"id_session": s, "max_rows": 400})
       for s in ["GT0030024", "PE0060031", "AR0190005", "PA0040593", "UY0070168"]],
     ("A6_sex_sql", "query_sql", {"sql": SEX_SQL}),
-    ("A7_iberia", "ngram_viewer", {"terms": "violencia de género+violência de género, violência doméstica+violencia doméstica, "
-                                            "feminicidio+feminicídio", "countries": ["ES", "PT"], "split_by_country": True,
+    ("A7_iberia", "ngram_viewer", {"terms": "violencia de género, violencia doméstica, feminicidio",
+                                   "countries": ["ES", "PT"], "split_by_country": True,
                                    "date_from": "1996", "smoothing": 1}),
     ("A8_colloc_mx_early", "collocations", {"pattern": "feminicidio*", "countries": ["MX"], "date_to": "2011",
                                             "max_turn_words": 10000, "top": 15}),

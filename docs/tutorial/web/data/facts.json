@@ -1,5 +1,5 @@
 {
- "mcp_version": "0.6.0",
+ "mcp_version": "0.6.2",
  "versions": {
   "AR": "2.0",
   "BR": "2.0",
@@ -35,7 +35,7 @@
   "explorer_files": 15
  },
  "feminicidio": {
-  "occurrences": 16796,
+  "occurrences": 10135,
   "interventions": 5182,
   "sessions": 2260,
   "speakers": 2103,
@@ -118,40 +118,40 @@
   }
  },
  "marcos": {
-  "items": 3126,
-  "sessions": 505,
-  "speakers": 466,
-  "words": 1716163,
-  "themes": 9,
+  "items": 3048,
+  "sessions": 500,
+  "speakers": 463,
+  "words": 1683275,
+  "themes": 8,
   "nodes": 245,
-  "edges": 1666,
+  "edges": 1649,
   "groups_n": {
-   "rest": 504,
-   "esquerda": 2090,
-   "direita": 532
+   "direita": 516,
+   "rest": 487,
+   "esquerda": 2045
   },
-  "homonym_mentions": 103,
-  "minister_mentions": 165,
+  "homonym_mentions": 100,
+  "minister_mentions": 162,
   "ei_before": {
-   "esquerda": -0.272,
-   "rest": -0.294,
-   "direita": 0.273
+   "esquerda": -0.329,
+   "rest": -0.152,
+   "direita": 0.333
   },
   "ei_after": {
-   "esquerda": 0.623,
-   "rest": -0.143,
-   "direita": 0.059
+   "esquerda": 0.608,
+   "rest": -0.185,
+   "direita": 0.125
   },
   "counts": {
    "mentions_found": {
-    "reference": 1849,
-    "resolved": 1773,
-    "address": 1766,
-    "editorial": 177,
-    "self": 69,
+    "address": 1733,
+    "reference": 1804,
+    "resolved": 1730,
+    "editorial": 174,
+    "self": 67,
     "ambiguous": 7
    },
-   "unresolvable_courtesy_forms": 836,
+   "unresolvable_courtesy_forms": 812,
    "ambiguous": 7
   }
  },

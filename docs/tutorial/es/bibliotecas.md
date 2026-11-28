@@ -81,7 +81,7 @@ cuántas intervenciones trae, sino por cuántas de las que trae responden a la p
 >
 > *El agente usa* `term_counter` (`terms="migrante*, migraci*, migratori*, inmigra*, refugiad*, desplazad*, venezolan*+venezuela"`,
 > `countries=["CO", "PE", "EC", "CL"]`, `date_from="2015-01-01"`). Las comas separan términos que se cuentan aparte;
-> el signo `+` suma variantes en un solo término.
+> el signo `+` une variantes en un solo término, y un pasaje que encuentran varias cuenta una vez.
 
 <!-- table:bib_terminos -->
 | Término | Chile | Colombia | Ecuador | Perú | Intervenciones (las cuatro) |

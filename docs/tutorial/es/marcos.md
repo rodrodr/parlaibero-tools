@@ -34,9 +34,11 @@ un homónimo da la vuelta a la conclusión.
 > `terms="reforma da previdência+previdência social+aposentadoria*"`, `min_occurrences=2`,
 > `date_from="2016-12-01"`, `date_to="2019-11-30"`, `exclude_chair=true`).
 
-La biblioteca reúne 3.126 intervenciones de 505 sesiones, dichas por 466 oradores: 1,7 millones de palabras. El 98,6 %
-está vinculado a un diputado; las diputadas son el 15,2 % de quienes tienen sexo en el registro, y los turnos largos
-apenas pesan (0,7 % de las palabras). Una biblioteca es también una tabla, y se puede consultar con SQL.
+La biblioteca reúne 3.048 intervenciones de 500 sesiones, dichas por 463 oradores: 1,7 millones de palabras. El 98,6 %
+está vinculado a un diputado; las diputadas son el 15,3 % de quienes tienen sexo en el registro, y los turnos largos
+apenas pesan (0,8 % de las palabras). Un pasaje como *reforma da previdência social*, que encuentran dos de las
+variantes, cuenta una sola vez para llegar a las dos menciones. Una biblioteca es también una tabla, y se puede
+consultar con SQL.
 
 > **Pide:** «¿Cómo se reparte la biblioteca mes a mes?»
 >
@@ -55,15 +57,15 @@ GROUP BY 1 ORDER BY 1
 <!-- table:mar_meses -->
 | Año | Intervenciones | Mes con más (intervenciones) |
 |---|---:|---|
-| 2016 | 127 | 2016-12 (127) |
-| 2017 | 1.283 | 2017-03 (283) |
-| 2018 | 243 | 2018-02 (87) |
-| 2019 | 1.473 | 2019-07 (382) |
+| 2016 | 125 | 2016-12 (125) |
+| 2017 | 1.245 | 2017-03 (280) |
+| 2018 | 233 | 2018-02 (84) |
+| 2019 | 1.445 | 2019-07 (375) |
 <!-- /table -->
 
-Se ven las dos reformas. La primera llena 2017 (283 intervenciones en marzo, 216 en diciembre) y se apaga en febrero de
+Se ven las dos reformas. La primera llena 2017 (280 intervenciones en marzo, 210 en diciembre) y se apaga en febrero de
 2018, cuando la intervención federal en Río de Janeiro impidió votar enmiendas constitucionales. La segunda ocupa
-2019 y culmina en julio, el mes de la primera votación en el pleno, con 382 intervenciones.
+2019 y culmina en julio, el mes de la primera votación en el pleno, con 375 intervenciones.
 
 ## 2. Los temas: una red de palabras
 
@@ -77,24 +79,24 @@ Se ven las dos reformas. La primera llena 2017 (283 intervenciones en marzo, 216
 <!-- table:mar_temas -->
 | Tema | Términos más característicos | Intervenciones con el tema (%) | Partidos que más lo usan | Los que menos |
 |---:|---|---:|---|---|
-| 1 | prestação continuada, regime próprio, previdenciários, déficit, regime geral, gastos, funrural, fiscal | 75,5 | PTB, PSD, NOVO | PP, PSDB, PMDB |
-| 2 | nova previdência, previdência vai, aí, vai, mentira, brasil, dinheiro, agora | 97,5 | PSD, NOVO, PT | PMDB, PRB, PSDB |
-| 3 | intermitente, tempo mínimo, tempo de contribuição, anos de contribuição, idade, homens, média, tempo mínimo de contribuição | 82,7 | PDT, PSB, PT | PMDB, NOVO, PSL |
-| 4 | sobre a reforma, votar a reforma, contra a reforma, favor da reforma, votar a reforma da previdência, votação da reforma da previdência | 8,4 | DEM, PSD, PSOL | PCDOB, PSDB, PSL |
-| 5 | destruição da previdência social, trabalhista, destruir a previdência, vivenciando, golpe, golpista, ilegítimo, governo ilegítimo | 84,4 | PT, PCDOB, PSOL | NOVO, PSDB, MDB |
-| 6 | prestação, continuada, bpc, benefício, benefício de prestação continuada, aposentadoria rural, financeiro, idosos | 22,4 | PTB, PRB, PSD | PR, PSL, NOVO |
-| 7 | combater privilégios, lucros e dividendos, salários mínimos, antirreforma, viúva, ganha, abono salarial, salário mínimo | 62,8 | PDT, PSOL, PSB | PSDB, PR, PODE |
-| 8 | sistema de capitalização, chile, capitalização, regime de capitalização, transição, bancos, desta reforma | 16,0 | PDT, PSB, NOVO | PSL, PMDB, PR |
-| 9 | fásica, regime geral da previdência, seguridade, comissão especial da reforma da previdência, previdenciário | 6,8 | DEM, PTB, PCDOB | PSD, PT, PODE |
+| 1 | fásica, prestação continuada, previdenciários, regime geral da previdência, previdenciário, seguridade, déficit, funrural | 57,4 | PTB, PRB, DEM | PODE, PMDB, PSDB |
+| 2 | regime próprio, sobre a reforma, votar a reforma, regime geral, contra a reforma, previdenciária, fiscal, regime | 54,8 | PSD, PODE, DEM | PT, PSL, PRB |
+| 3 | nova previdência, previdência vai, brasil, aí, vai, dinheiro, mentira, economia | 98,0 | PSD, NOVO, PT | PMDB, PRB, PSDB |
+| 4 | intermitente, tempo mínimo, tempo de contribuição, anos de contribuição, idade mínima, idade, homens, tempo mínimo de contribuição | 81,9 | PDT, PSB, PT | PMDB, NOVO, PSL |
+| 5 | vivenciando, trabalhista, golpe, ilegítimo, governo ilegítimo, rentismo, reforma trabalhista, direitos | 79,7 | PT, PCDOB, PSOL | NOVO, PSDB, MDB |
+| 6 | destruir a previdência, destruição da previdência social, destruição da previdência, chile, previdência privada, regime de capitalização, sistema de capitalização, capitalização | 44,9 | PDT, PTB, PT | PSDB, PSL, MDB |
+| 7 | lucros e dividendos, combater privilégios, salários mínimos, antirreforma, abono salarial, ganha, viúva, salário mínimo | 64,7 | PDT, PSOL, PSB | PSDB, PR, PODE |
+| 8 | prestação, continuada, bpc, benefício, benefício de prestação continuada, aposentadoria rural, financeiro, idosos | 24,4 | PTB, PRB, PSD | PODE, PSL, NOVO |
 <!-- /table -->
 
-La red tiene 245 términos y 1.666 enlaces, agrupados en nueve temas. Cada uno es un vocabulario: el de las cuentas
-(*déficit*, *regime próprio*, *gastos*, tema 1), el de las reglas (*tempo de contribuição*, *idade*, tema 3), el de los
-más pobres (*benefício de prestação continuada*, *aposentadoria rural*, tema 6) y el del modelo chileno
-(*capitalização*, *Chile*, tema 8). Dos son marcos en disputa. El tema 5, *destruição da previdência*, *golpe*,
-*governo ilegítimo*, es el de la oposición de 2016 y 2017: lo usan más el PT, el PCdoB y el PSOL. El tema 7 reúne
-*combater privilégios* con *lucros e dividendos*, *abono salarial* y *salário mínimo*: el marco del Gobierno y la
-respuesta de quien pregunta quién paga.
+La red tiene 245 términos y 1.649 enlaces, agrupados en ocho temas. Cada uno es un vocabulario: el de las cuentas
+(*déficit*, *seguridade*, *funrural*, tema 1), el de las reglas (*tempo de contribuição*, *idade mínima*, tema 4) y el
+de los más pobres (*benefício de prestação continuada*, *aposentadoria rural*, tema 8). Tres son marcos en disputa.
+El tema 5, *golpe*, *governo ilegítimo*, *reforma trabalhista*, es el de la oposición de 2016 y 2017: lo usan más el
+PT, el PCdoB y el PSOL. El tema 6 junta *destruição da previdência* con el modelo chileno (*capitalização*, *Chile*,
+*previdência privada*): en esta biblioteca, la denuncia de la destrucción del sistema y la capitalización se dicen
+juntas. El tema 7 reúne *combater privilégios* con *lucros e dividendos*, *abono salarial* y *salário mínimo*: el
+marco del Gobierno y la respuesta de quien pregunta quién paga.
 
 > [!NOTE]
 > Los nombres de persona salen de la red con `exclude`, después de leer los temas una primera vez: es la forma de
@@ -112,25 +114,25 @@ respuesta de quien pregunta quién paga.
 <!-- table:mar_periodo -->
 |  | 2016–2017 | z | 2019 | z |
 |---:|---|---:|---|---:|
-| 1 | trabalhista | 14,2 | reais | 18,6 |
-| 2 | golpe | 13,7 | sra | 17,7 |
-| 3 | direitos | 13,3 | pobres | 16,2 |
-| 4 | mulheres | 12,1 | aqui | 15,4 |
-| 5 | de | 11,5 | eu | 15,3 |
-| 6 | em | 11,3 | nós | 13,9 |
-| 7 | as | 11,3 | oposição | 13,6 |
-| 8 | trabalho | 10,8 | educação | 13,5 |
-| 9 | terceirização | 10,6 | deputado | 13,4 |
-| 10 | trabalhadores | 9,7 | ganha | 12,4 |
-| 11 | empresas | 9,6 | economia | 12,3 |
-| 12 | ano | 9,1 | mais | 12,3 |
-| 13 | contra | 9,0 | capitalização | 12,2 |
-| 14 | art | 8,9 | privilégios | 12,1 |
-| 15 | golpista | 8,8 | reforma | 11,7 |
+| 1 | trabalhista | 13,8 | reais | 18,6 |
+| 2 | golpe | 13,6 | sra | 17,4 |
+| 3 | direitos | 13,3 | pobres | 16,1 |
+| 4 | mulheres | 12,5 | aqui | 15,7 |
+| 5 | de | 11,6 | eu | 15,5 |
+| 6 | em | 11,6 | nós | 13,9 |
+| 7 | as | 11,5 | oposição | 13,7 |
+| 8 | trabalho | 10,8 | deputado | 13,2 |
+| 9 | terceirização | 10,4 | educação | 13,0 |
+| 10 | empresas | 9,6 | mais | 12,6 |
+| 11 | trabalhadores | 9,4 | economia | 12,4 |
+| 12 | contra | 9,2 | ganha | 12,2 |
+| 13 | art | 9,0 | capitalização | 12,2 |
+| 14 | março | 8,8 | privilégios | 12,2 |
+| 15 | ano | 8,8 | reforma | 11,8 |
 <!-- /table -->
 
 La primera reforma se debatió junto con otras: *trabalhista* y *terceirização* son la reforma laboral y la ley de
-subcontratación de 2017, y *golpe* y *golpista*, el marco con que la oposición leyó el cambio de gobierno de 2016. La
+subcontratación de 2017, y *golpe*, el marco con que la oposición leyó el cambio de gobierno de 2016. La
 de 2019 habla de dinero (*reais*, *economia*, *ganha*), de *pobres*, de *capitalização* y de *privilégios*.
 
 > **Pide:** «En 2019, ¿qué palabras distinguen al PT del PSL?»
@@ -142,25 +144,25 @@ de 2019 habla de dinero (*reais*, *economia*, *ganha*), de *pobres*, de *capital
 <!-- table:mar_pt_psl -->
 |  | PT | z | PSL | z |
 |---:|---|---:|---|---:|
-| 1 | trabalhadores | 9,2 | eu | 13,0 |
+| 1 | trabalhadores | 9,1 | eu | 13,1 |
 | 2 | proposta | 8,2 | todos | 10,1 |
-| 3 | se | 7,0 | nova | 9,3 |
-| 4 | trabalhador | 7,0 | esquerda | 9,1 |
-| 5 | salário | 6,8 | muito | 8,8 |
-| 6 | dos | 6,5 | tenho | 8,3 |
-| 7 | povo | 6,2 | psl | 8,3 |
-| 8 | direitos | 6,1 | nosso | 7,8 |
-| 9 | mínimo | 6,0 | meu | 7,6 |
-| 10 | mulheres | 6,0 | segurança | 7,4 |
-| 11 | aposentar | 5,9 | me | 7,2 |
-| 12 | direito | 5,8 | bem | 7,2 |
-| 13 | pobres | 5,6 | meus | 7,2 |
-| 14 | portanto | 5,5 | corrupção | 6,5 |
-| 15 | social | 5,2 | sou | 6,4 |
+| 3 | se | 7,2 | nova | 9,3 |
+| 4 | trabalhador | 7,0 | esquerda | 9,0 |
+| 5 | salário | 6,7 | muito | 8,6 |
+| 6 | povo | 6,2 | tenho | 8,4 |
+| 7 | dos | 6,2 | psl | 7,8 |
+| 8 | direitos | 6,1 | nosso | 7,7 |
+| 9 | mínimo | 5,9 | meu | 7,5 |
+| 10 | aposentar | 5,9 | meus | 7,4 |
+| 11 | direito | 5,8 | segurança | 7,3 |
+| 12 | mulheres | 5,7 | me | 7,2 |
+| 13 | pobres | 5,5 | bem | 7,2 |
+| 14 | social | 5,4 | minha | 6,5 |
+| 15 | portanto | 5,4 | corrupção | 6,5 |
 <!-- /table -->
 
 El PT habla de *trabalhadores*, *salário mínimo*, *povo*, *direitos*, *mulheres* y *pobres*. El PSL, el partido del
-Gobierno de 2019, habla en primera persona (*eu*, *meu*, *tenho*, *sou*), nombra al adversario (*esquerda*) y usa la
+Gobierno de 2019, habla en primera persona (*eu*, *meu*, *minha*, *tenho*), nombra al adversario (*esquerda*) y usa la
 etiqueta oficial, *nova* previdência, junto a *segurança* y *corrupção*.
 
 ## 4. «Privilégios»: un marco, dos usos
@@ -178,8 +180,8 @@ etiqueta oficial, *nova* previdência, junto a *segurança* y *corrupção*.
 <!-- table:mar_privilegios -->
 | Partido | Intervenciones con «privilégio*» | Palabras que lo acompañan | «Combater (os) privilégios» | Por millón |
 |---|---:|---|---:|---:|
-| PT | 162 | combater, combate, não, acabar, ataca, combatendo | 61 | 94,4 |
-| PSOL | 33 | combater, combate, acabar, diz, dizem, atacar | 12 | 87,5 |
+| PT | 161 | combater, combate, não, acabar, ataca, combatendo | 61 | 95,8 |
+| PSOL | 33 | combater, combate, acabar, diz, dizem, atacar | 12 | 87,9 |
 | PSL | 17 | quer, precisa, aposentadoria, quem, previdência, não | 0 | 0,0 |
 | NOVO | 11 | verdade, combater, hoje, não | 3 | 100,0 |
 <!-- /table -->
@@ -187,16 +189,16 @@ etiqueta oficial, *nova* previdência, junto a *segurança* y *corrupção*.
 <!-- table:mar_frase -->
 | Partido | Usos | Intervenciones | Palabras del partido en la biblioteca | Por millón |
 |---|---:|---:|---:|---:|
-| PT | 61 | 36 | 646.423 | 94,4 |
-| PSB | 15 | 13 | 109.771 | 136,7 |
-| PSOL | 12 | 9 | 137.091 | 87,5 |
-| PL | 6 | 2 | 14.794 | 405,6 |
-| PCDOB | 5 | 2 | 115.881 | 43,1 |
+| PT | 61 | 36 | 636.757 | 95,8 |
+| PSB | 15 | 13 | 106.527 | 140,8 |
+| PSOL | 12 | 9 | 136.484 | 87,9 |
+| PL | 6 | 2 | 14.115 | 425,1 |
+| PCDOB | 5 | 2 | 115.070 | 43,5 |
 | NOVO | 3 | 3 | 29.993 | 100,0 |
 <!-- /table -->
 
 *Combater* es la primera compañera de *privilégio* en el PT y el PSOL, y la segunda en el Novo. El PT dice *combater
-privilégios* 61 veces, más que ningún otro partido, y el PSL, ninguna. Por millón de palabras el PT (94,4) queda por
+privilégios* 61 veces, más que ningún otro partido, y el PSL, ninguna. Por millón de palabras el PT (95,8) queda por
 debajo del PSB, el Novo y el PL, que la dicen muchas menos veces en mucho menos discurso: con recuentos tan pequeños,
 la tasa de un partido pequeño salta con cada uso. Con los números solos, parecería que el PT
 adoptó el marco del Gobierno. Hay que leerlo.
@@ -242,23 +244,23 @@ oposición.
 <!-- table:mar_actores -->
 | Institución | Intervenciones | Izquierda | Derecha | Resto | Sesgo |
 |---|---:|---:|---:|---:|---:|
-| Bancos | 403 | 333 | 24 | 46 | 0,56 |
-| Congresso Nacional | 344 | 223 | 57 | 64 | -0,00 |
-| INSS | 248 | 147 | 53 | 48 | -0,17 |
-| Forças Armadas | 220 | 146 | 39 | 35 | -0,02 |
-| Tribunais e Judiciário | 177 | 89 | 41 | 47 | -0,29 |
-| STF | 165 | 110 | 35 | 20 | -0,11 |
-| Centrais sindicais | 77 | 72 | 0 | 5 | 1,00 |
-| Ministério da Fazenda / Economia | 62 | 35 | 16 | 11 | -0,28 |
+| Bancos | 399 | 331 | 24 | 44 | 0,55 |
+| Congresso Nacional | 335 | 219 | 56 | 60 | -0,01 |
+| INSS | 248 | 147 | 53 | 48 | -0,18 |
+| Forças Armadas | 218 | 146 | 39 | 33 | -0,03 |
+| Tribunais e Judiciário | 171 | 87 | 39 | 45 | -0,28 |
+| STF | 155 | 103 | 33 | 19 | -0,12 |
+| Centrais sindicais | 76 | 71 | 0 | 5 | 1,00 |
+| Ministério da Fazenda / Economia | 60 | 34 | 15 | 11 | -0,27 |
 | TCU | 33 | 18 | 7 | 8 | -0,21 |
-| Banco Central | 32 | 18 | 6 | 8 | -0,13 |
+| Banco Central | 32 | 18 | 6 | 8 | -0,14 |
 <!-- /table -->
 
-La izquierda habla mucho más de la reforma (2.090 intervenciones, frente a 532 de la derecha y 504 del resto), así que
+La izquierda habla mucho más de la reforma (2.045 intervenciones, frente a 516 de la derecha y 487 del resto), así que
 el sesgo no compara recuentos: compara la parte de las intervenciones de cada grupo que nombra a la institución, y va
-de −1 (solo la derecha) a +1 (solo la izquierda). Los *bancos* son la institución más nombrada (403 intervenciones) y,
-de las muy nombradas, la que más se inclina a la izquierda (0,56): son los que ganarían con la capitalización. Las centrales sindicales solo las nombra la
-izquierda (72 de 77, sesgo 1,00). El Congreso y las Fuerzas Armadas, cuyo régimen propio se discutió aparte, salen
+de −1 (solo la derecha) a +1 (solo la izquierda). Los *bancos* son la institución más nombrada (399 intervenciones) y,
+de las muy nombradas, la que más se inclina a la izquierda (0,55): son los que ganarían con la capitalización. Las centrales sindicales solo las nombra la
+izquierda (71 de 76, sesgo 1,00). El Congreso y las Fuerzas Armadas, cuyo régimen propio se discutió aparte, salen
 equilibrados; los tribunales y el ministerio, algo más de derecha.
 
 ## 6. Quién nombra a quién: el homónimo
@@ -269,9 +271,9 @@ equilibrados; los tribunales y el ministerio, algo más de derecha.
 > *El agente usa* `mention_network` (`library="previdencia"`, `groups=…`, `target_scope="speakers"`,
 > `min_mentions=3`).
 
-El resultado dice que la izquierda se nombra sobre todo a sí misma: 96 menciones de diputados de izquierda a diputados
-de izquierda, y un índice E-I de −0,27 (de −1, solo a los suyos, a +1, solo a los demás). El diputado más nombrado
-recibe 103 menciones. Pero su nombre coincide con el del ministro de Economía, que no era diputado: la herramienta
+El resultado dice que la izquierda se nombra sobre todo a sí misma: 99 menciones de diputados de izquierda a diputados
+de izquierda, y un índice E-I de −0,33 (de −1, solo a los suyos, a +1, solo a los demás). El diputado más nombrado
+recibe 100 menciones. Pero su nombre coincide con el del ministro de Economía, que no era diputado: la herramienta
 busca los nombres en el registro de diputados en ejercicio ese día y le atribuyó las menciones del ministro.
 
 > **Pide:** «Declara al ministro de Economía como actor externo, con las formas en que se le nombra, y repite la red.»
@@ -283,24 +285,24 @@ busca los nombres en el registro de diputados en ejercicio ese día y le atribuy
 <!-- table:mar_mencoes -->
 | Nombra | Nombrado | Sin declarar al ministro | Con el ministro declarado |
 |---|---|---:|---:|
-| derecha | derecha | 8 | 8 |
+| derecha | derecha | 7 | 7 |
 | derecha | izquierda | 8 | 3 |
 | derecha | ministro | — | 8 |
 | derecha | resto | 6 | 6 |
-| izquierda | derecha | 38 | 32 |
-| izquierda | izquierda | 96 | 10 |
+| izquierda | derecha | 34 | 31 |
+| izquierda | izquierda | 99 | 10 |
 | izquierda | ministro | — | 131 |
-| izquierda | resto | 17 | 11 |
-| resto | derecha | 12 | 12 |
+| izquierda | resto | 16 | 10 |
+| resto | derecha | 14 | 11 |
 | resto | ministro | — | 8 |
-| resto | resto | 22 | 16 |
-| E-I | izquierda | −0,27 | +0,62 |
-| E-I | derecha | +0,27 | +0,06 |
-| E-I | resto | −0,29 | −0,14 |
+| resto | resto | 19 | 16 |
+| E-I | izquierda | −0,33 | +0,61 |
+| E-I | derecha | +0,33 | +0,12 |
+| E-I | resto | −0,15 | −0,18 |
 <!-- /table -->
 
-La conclusión se invierte. Las menciones de la izquierda a la izquierda bajan de 96 a 10; las de la izquierda al
-ministro son 131, 6,3 por cada cien intervenciones del grupo. El índice E-I de la izquierda pasa de −0,27 a +0,62: no
+La conclusión se invierte. Las menciones de la izquierda a la izquierda bajan de 99 a 10; las de la izquierda al
+ministro son 131, 6,4 por cada cien intervenciones del grupo. El índice E-I de la izquierda pasa de −0,33 a +0,61: no
 habla de los suyos, habla del Gobierno.
 
 > [!WARNING]

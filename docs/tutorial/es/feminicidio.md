@@ -24,40 +24,42 @@ agente, y en cada paso una comprobación antes de creer el resultado.
 ## 1. Cuántas veces y desde cuándo
 
 Las tres formas cuentan como un solo término: *feminicidio*, *femicidio* (la forma de los debates de Guatemala, Argentina,
-Panamá o Uruguay) y *feminicídio* en portugués. Los turnos de más de 10.000 palabras, casi siempre
+Panamá o Uruguay) y *feminicídio* en portugués. En la llamada, el signo `+` une las variantes de un término, y cada
+uso cuenta una vez aunque lo encuentren varias. La tilde no hace falta: las búsquedas no distinguen tildes ni
+mayúsculas, así que *feminicidio* ya encuentra *feminicídio*. Los turnos de más de 10.000 palabras, casi siempre
 documentos leídos en el pleno, quedan fuera.
 
 > **Pide:** «¿Cuántas veces se ha dicho *feminicidio*, *femicidio* o *feminicídio* en cada parlamento, y cuándo se
 > dijo por primera vez? Deja fuera los turnos de más de 10.000 palabras.»
 >
-> *El agente usa* `term_counter` (`terms="feminicidio+feminicídio+femicidio"`, `max_turn_words=10000`).
+> *El agente usa* `term_counter` (`terms="feminicidio+femicidio"`, `max_turn_words=10000`).
 
 <!-- viz:fem_primeros -->
 <!-- table:fem_primeros -->
 | País | Primer uso | Partido | Corpus desde | Usos | Año pico (por millón) | Sesión con más usos (usos) |
 |---|---|---|---|---:|---|---|
-| Costa Rica | 2001-07-24 | FUERZA DEMOCRÁTICA | 1994 | 502 | 2024 (45,5) | 2021-03-08 (32) |
-| Rep. Dominicana | 2002-11-21 | PLD | 2001 | 240 | 2021 (83,0) | 2013-06-25 (40) |
-| Panamá | 2002-12-10 | ARN | 1996 | 435 | 2013 (80,9) | 2013-10-17 (71) |
-| México | 2003-09-01 | PRD | 1988 | 5.737 | 2020 (196,6) | 2020-02-18 (144) |
-| Guatemala | 2004-07-07 | URNG MAIZ | 2000 | 306 | 2008 (87,6) | 2008-04-09 (46) |
-| Chile | 2005-01-06 | PPD | 1990 | 1.189 | 2023 (59,2) | 2023-04-18 (129) |
-| España | 2005-03-17 | PSOE | 1977 | 23 | 2022 (1,4) | 2021-06-15 (4) |
-| Perú | 2007-09-06 | AP | 1995 | 1.499 | 2011 (101,0) | 2011-12-01 (218) |
-| Uruguay | 2008-03-05 | Partido Nacional | 1985 | 290 | 2017 (61,2) | 2017-09-12 (78) |
-| Portugal | 2008-10-01 | BE | 1976 | 24 | 2024 (3,3) | 2024-12-18 (4) |
-| Colombia | 2008-11-25 | MIRA | 2000 | 806 | 2023 (148,6) | 2023-12-13 (172) |
-| Argentina | 2010-05-04 | (no vinculado) | 1983 | 262 | 2018 (50,1) | 2012-04-18 (44) |
-| Brasil | 2011-04-28 | PPS | 2003 | 4.056 | 2024 (106,5) | 2021-05-18 (160) |
-| Ecuador | 2011-11-16 | MPAIS | 1979 | 999 | 2023 (115,2) | 2017-07-11 (94) |
-| Paraguay | 2016-05-25 | Avanza País | 1988 | 164 | 2023 (57,6) | 2023-08-30 (34) |
-| El Salvador | 2018-06-21 | (no vinculado) | 2018 | 264 | 2023 (79,8) | 2023-02-21 (130) |
+| Costa Rica | 2001-07-24 | FUERZA DEMOCRÁTICA | 1994 | 465 | 2024 (39,2) | 2021-03-08 (31) |
+| Rep. Dominicana | 2002-11-21 | PLD | 2001 | 121 | 2021 (41,5) | 2013-06-25 (20) |
+| Panamá | 2002-12-10 | ARN | 1996 | 408 | 2013 (71,1) | 2013-10-17 (62) |
+| México | 2003-09-01 | PRD | 1988 | 2.877 | 2020 (98,3) | 2020-02-18 (72) |
+| Guatemala | 2004-07-07 | URNG MAIZ | 2000 | 243 | 2008 (63,6) | 2008-04-09 (43) |
+| Chile | 2005-01-06 | PPD | 1990 | 1.183 | 2023 (59,2) | 2023-04-18 (129) |
+| España | 2005-03-17 | PSOE | 1977 | 12 | 2022 (0,7) | 2021-06-15 (2) |
+| Perú | 2007-09-06 | AP | 1995 | 751 | 2011 (50,5) | 2011-12-01 (109) |
+| Uruguay | 2008-03-05 | Partido Nacional | 1985 | 263 | 2017 (56,3) | 2017-09-12 (72) |
+| Portugal | 2008-10-01 | BE | 1976 | 16 | 2024 (1,6) | 2019-06-21 (3) |
+| Colombia | 2008-11-25 | MIRA | 2000 | 405 | 2023 (74,8) | 2023-12-13 (86) |
+| Argentina | 2010-05-04 | (no vinculado) | 1983 | 254 | 2018 (50,1) | 2012-04-18 (41) |
+| Brasil | 2011-04-28 | PPS | 2003 | 2.036 | 2024 (53,3) | 2021-05-18 (80) |
+| Ecuador | 2011-11-16 | MPAIS | 1979 | 886 | 2023 (109,2) | 2024-05-28 (80) |
+| Paraguay | 2016-05-25 | Avanza País | 1988 | 82 | 2023 (28,8) | 2023-08-30 (17) |
+| El Salvador | 2018-06-21 | (no vinculado) | 2018 | 133 | 2023 (40,4) | 2023-02-21 (66) |
 <!-- /table -->
 
-En total, 16.796 usos en 5.182 intervenciones de 2.260 sesiones, dichos por 2.103 oradores. México reúne 5.737 y
-Brasil 4.056: entre los dos, más de la mitad. El orden de llegada empieza en Centroamérica y México (Costa Rica en
+En total, 10.135 usos en 5.182 intervenciones de 2.260 sesiones, dichos por 2.103 oradores. México reúne 2.877 y
+Brasil 2.036: entre los dos, casi la mitad. El orden de llegada empieza en Centroamérica y México (Costa Rica en
 2001, República Dominicana y Panamá en 2002, México en 2003, Guatemala en 2004) y termina en Brasil y Ecuador (2011)
-y Paraguay (2016). En España y Portugal la palabra aparece pronto, en 2005 y 2008, pero casi no se usa: 23 y 24 veces
+y Paraguay (2016). En España y Portugal la palabra aparece pronto, en 2005 y 2008, pero casi no se usa: 12 y 16 veces
 en veinte años.
 
 > [!WARNING]
@@ -72,7 +74,7 @@ en veinte años.
 > **Pide:** «Dibuja la frecuencia por millón de palabras, año a año desde 2000, un panel por país, con media móvil
 > de tres años y sin los turnos largos.»
 >
-> *El agente usa* `ngram_viewer` (`terms="feminicidio+feminicídio+femicidio"`, `split_by_country=true`,
+> *El agente usa* `ngram_viewer` (`terms="feminicidio+femicidio"`, `split_by_country=true`,
 > `smoothing=1`, `date_from="2000"`, `max_turn_words=10000`). Con `chart_path` dibuja además el gráfico en un SVG.
 
 ![«feminicidio» en seis parlamentos: el SVG que dibuja ngram_viewer](../img/feminicidio_es.svg)
@@ -81,31 +83,31 @@ en veinte años.
 <!-- table:fem_paneles -->
 | País | 2005 | 2010 | 2015 | 2020 | 2025 |
 |---|---:|---:|---:|---:|---:|
-| Costa Rica | 2,2 | 1,7 | 4,2 | 18,0 | 32,8 |
-| Rep. Dominicana | 1,6 | 7,0 | 18,4 | 35,0 | 26,9 |
-| Panamá | 0,0 | 1,9 | 13,8 | 10,9 | 25,3 |
-| México | 8,8 | 10,2 | 35,1 | 119,7 | 70,8 |
-| Guatemala | 4,5 | 8,7 | 8,4 | 6,5 | 5,8 |
-| Chile | 0,8 | 8,0 | 2,7 | 27,0 | 11,6 |
-| España | 0,1 | 0,0 | 0,2 | 0,5 | 0,3 |
-| Perú | 0,0 | 36,6 | 21,6 | 35,8 | 5,0 |
-| Uruguay | 0,0 | 0,6 | 1,4 | 9,1 | 2,7 |
-| Portugal | 0,0 | 0,0 | 0,0 | 0,9 | 2,5 |
-| Colombia | 0,0 | 0,3 | 19,6 | 6,3 | 31,4 |
-| Argentina | 0,0 | 2,5 | 5,4 | 4,8 | 4,1 |
-| Brasil | 0,0 | 0,0 | 21,4 | 53,2 | 84,2 |
-| Ecuador | 0,0 | 0,2 | 8,0 | 9,6 | 46,1 |
-| Paraguay | — | — | 3,1 | 5,5 | 27,1 |
-| El Salvador | — | — | — | 7,1 | 5,0 |
+| Costa Rica | 2,2 | 1,7 | 3,1 | 17,2 | 28,9 |
+| Rep. Dominicana | 0,8 | 3,5 | 9,2 | 17,5 | 13,5 |
+| Panamá | 0,0 | 1,5 | 13,6 | 10,7 | 24,8 |
+| México | 4,4 | 5,2 | 17,7 | 60,0 | 35,4 |
+| Guatemala | 2,2 | 8,4 | 8,4 | 6,2 | 5,6 |
+| Chile | 0,8 | 8,0 | 2,7 | 26,8 | 11,6 |
+| España | 0,1 | 0,0 | 0,1 | 0,3 | 0,1 |
+| Perú | 0,0 | 18,3 | 10,8 | 17,9 | 2,5 |
+| Uruguay | 0,0 | 0,4 | 1,0 | 7,7 | 2,3 |
+| Portugal | 0,0 | 0,0 | 0,0 | 0,8 | 1,2 |
+| Colombia | 0,0 | 0,2 | 9,9 | 3,1 | 15,7 |
+| Argentina | 0,0 | 1,8 | 4,8 | 4,8 | 3,7 |
+| Brasil | 0,0 | 0,0 | 10,7 | 26,6 | 42,1 |
+| Ecuador | 0,0 | 0,2 | 7,4 | 9,1 | 38,6 |
+| Paraguay | — | — | 1,6 | 2,7 | 13,5 |
+| El Salvador | — | — | — | 3,6 | 2,5 |
 <!-- /table -->
 
 Hay dos formas de curva. En Guatemala y Perú la palabra sube de golpe con una ley y después baja: el debate se
 concentra en unas pocas sesiones. En México, Brasil, Colombia y Ecuador crece de forma sostenida y se queda: la palabra
 deja de ser el nombre de un proyecto y pasa al vocabulario de todos los días, en denuncias, condenas y efemérides.
-México llega a 119,7 usos por millón de palabras en 2020; Brasil sigue subiendo en 2025 (84,2).
+México llega a 60,0 usos por millón de palabras en 2020; Brasil sigue subiendo en 2025 (42,1).
 
 > [!NOTE]
-> La media móvil desplaza los picos. En Panamá la curva suavizada culmina en 2014, pero ese año hubo dos usos: los 140
+> La media móvil desplaza los picos. En Panamá la curva suavizada culmina en 2014, pero ese año hubo dos usos: los 123
 > son de 2013, el año del proyecto de ley que se ve en el paso siguiente. Para fechar un pico, lee el recuento de cada
 > año (está en la información emergente de cada panel) o pide `smoothing=0`. Los años con poca base (menos de 250.000
 > palabras o de diez sesiones) salen vacíos: el servidor los marca y no deben leerse como tendencia.
@@ -125,16 +127,16 @@ México llega a 119,7 usos por millón de palabras en 2020; Brasil sigue subiend
 <!-- table:fem_sesiones -->
 | País | Sesión | Qué se debatía | Usos | Intervenciones que la usan | Turnos de la sesión |
 |---|---|---|---:|---:|---:|
-| Guatemala | 2008-04-09 | Ley contra el Femicidio y otras Formas de Violencia contra la Mujer, aprobada en la sesión | 46 | 22 | 141 |
-| Perú | 2011-12-01 | Proyecto del Ejecutivo, con urgencia, que modifica el artículo 107 del Código Penal; se le acumulan otros proyectos de congresistas sobre feminicidio | 218 | 60 | 357 |
-| Argentina | 2012-04-18 | Reforma del Código Penal sobre el femicidio, al final de una sesión con otros proyectos | 44 | 16 | 429 |
-| Panamá | 2013-10-17 | «Proyecto de Femicidio», de 75 artículos, junto a otros puntos del orden del día | 71 | 25 | 263 |
-| Uruguay | 2017-09-12 | Proyecto que hace del femicidio un agravante muy especial del homicidio | 78 | 20 | 150 |
+| Guatemala | 2008-04-09 | Ley contra el Femicidio y otras Formas de Violencia contra la Mujer, aprobada en la sesión | 43 | 22 | 141 |
+| Perú | 2011-12-01 | Proyecto del Ejecutivo, con urgencia, que modifica el artículo 107 del Código Penal; se le acumulan otros proyectos de congresistas sobre feminicidio | 109 | 60 | 357 |
+| Argentina | 2012-04-18 | Reforma del Código Penal sobre el femicidio, al final de una sesión con otros proyectos | 41 | 16 | 429 |
+| Panamá | 2013-10-17 | «Proyecto de Femicidio», de 75 artículos, junto a otros puntos del orden del día | 62 | 25 | 263 |
+| Uruguay | 2017-09-12 | Proyecto que hace del femicidio un agravante muy especial del homicidio | 72 | 20 | 150 |
 <!-- /table -->
 
 En los cinco países, la sesión con más usos es la del debate de la ley. Es la prueba de que la curva mide algo real:
 los picos no son errores de transcripción ni documentos leídos, sino el momento en que la cámara legisla. En México,
-en cambio, la sesión con más usos (144, en febrero de 2020) no llega al 3 % del total: allí la palabra está repartida
+en cambio, la sesión con más usos (72, en febrero de 2020) no llega al 3 % del total: allí la palabra está repartida
 en cientos de sesiones.
 
 > [!TIP]
@@ -144,15 +146,15 @@ en cientos de sesiones.
 
 ## 4. Quién dice la palabra
 
-`term_counter` ya separa por sexo: en todo el periodo, las diputadas dicen *feminicidio* 42,52 veces por millón de
-palabras y los diputados 4,41.
+`term_counter` ya separa por sexo: en todo el periodo, las diputadas dicen *feminicidio* 24,79 veces por millón de
+palabras y los diputados 2,77.
 
 <!-- table:fem_sexo_total -->
 |  | Usos | Por millón de palabras |
 |---|---:|---:|
-| Diputadas | 11.090 | 42,52 |
-| Diputados | 4.569 | 4,41 |
-| Oradores no vinculados | 1.137 | 7,37 |
+| Diputadas | 6.465 | 24,79 |
+| Diputados | 2.875 | 2,77 |
+| Oradores no vinculados | 795 | 5,16 |
 <!-- /table -->
 
 ¿Pasa en todos los parlamentos o lo arrastran los grandes? La tabla de unigramas de la base (palabras por país, año y
@@ -213,24 +215,24 @@ la violencia contra las mujeres se hizo con otros términos.
 > **Pide:** «En España y Portugal casi no aparece. ¿Qué términos usan? Compara *violencia de género* y *violencia
 > doméstica*, en las dos lenguas, desde 1996.»
 >
-> *El agente usa* `ngram_viewer` (`terms="violencia de género+violência de género, violência doméstica+violencia
-> doméstica, feminicidio+feminicídio"`, `countries=["ES","PT"]`, `split_by_country=true`). La coma separa términos;
-> el signo `+` suma variantes de un mismo término.
+> *El agente usa* `ngram_viewer` (`terms="violencia de género, violencia doméstica, feminicidio"`,
+> `countries=["ES","PT"]`, `split_by_country=true`). La coma separa términos, que se cuentan aparte. Cada término vale
+> para las dos lenguas, porque las tildes no cuentan: *violencia doméstica* encuentra también *violência doméstica*.
 
 <!-- viz:fem_iberia -->
 <!-- table:fem_iberia -->
 | Serie | 1998 | 2002 | 2006 | 2010 | 2014 | 2018 | 2022 | 2025 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| ES · género | 2,6 | 44,8 | 175,5 | 138,1 | 204,1 | 261,3 | 140,4 | 118,6 |
-| PT · género | 0,0 | 0,0 | 6,7 | 3,0 | 8,8 | 11,5 | 9,2 | 17,3 |
-| ES · doméstica | 24,2 | 57,5 | 17,7 | 8,5 | 8,0 | 4,7 | 2,3 | 2,3 |
-| PT · doméstica | 6,9 | 20,0 | 62,0 | 72,5 | 88,8 | 216,8 | 195,6 | 248,9 |
+| ES · género | 1,3 | 22,4 | 87,8 | 69,0 | 102,0 | 130,6 | 70,2 | 59,3 |
+| PT · género | 0,0 | 0,0 | 3,3 | 1,5 | 4,4 | 5,7 | 4,6 | 8,7 |
+| ES · doméstica | 12,1 | 28,7 | 8,8 | 4,2 | 4,0 | 2,4 | 1,1 | 1,1 |
+| PT · doméstica | 3,4 | 10,0 | 31,0 | 36,2 | 44,4 | 108,4 | 97,8 | 124,4 |
 <!-- /table -->
 
-Los dos parlamentos eligieron palabras distintas. En el Congreso español, *violencia de género* pasa de 2,6 usos por
-millón en 1998 a 175,5 en 2006 y desplaza a *violencia doméstica*, que cae de 57,5 a menos de 3. En la Assembleia da
-República el término es *violência doméstica*, que llega a 248,9 en 2025, mientras *violência de género* no pasa
-de 20. Una comparación internacional con un solo término mide el vocabulario de cada país, no su atención al problema.
+Los dos parlamentos eligieron palabras distintas. En el Congreso español, *violencia de género* pasa de 1,3 usos por
+millón en 1998 a 87,8 en 2006 y desplaza a *violencia doméstica*, que cae de 28,7 a poco más de 1. En la Assembleia da
+República el término es *violência doméstica*, que llega a 124,4 en 2025, mientras *violência de género* no pasa
+de 9. Una comparación internacional con un solo término mide el vocabulario de cada país, no su atención al problema.
 
 ## 6. Lo que acompaña a la palabra
 

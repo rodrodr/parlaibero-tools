@@ -203,7 +203,7 @@
       {
        "name": "terms",
        "kind": "string",
-       "description": "Comma-separated series; '+' sums variants into one series ('corrupción+corrupção'); '*' ends a prefix ('democrati*'). Whole words, case- and accent-insensitive."
+       "description": "Comma-separated series; '+' joins variants into one series ('corrupción+corrupção'); '*' ends a prefix ('democrati*'). Whole words, case- and accent-insensitive: do not add accent or case variants ('cambio climatico' is already 'cambio climático'). A stretch of text matched by several variants counts once."
       },
       {
        "name": "countries",
@@ -316,7 +316,7 @@
       {
        "name": "terms",
        "kind": "string",
-       "description": "Comma-separated series; '+' sums variants into one series ('corrupción+corrupção'); '*' ends a prefix ('democrati*'). Whole words, case- and accent-insensitive."
+       "description": "Comma-separated series; '+' joins variants into one series ('corrupción+corrupção'); '*' ends a prefix ('democrati*'). Whole words, case- and accent-insensitive: do not add accent or case variants ('cambio climatico' is already 'cambio climático'). A stretch of text matched by several variants counts once."
       },
       {
        "name": "countries",
@@ -400,7 +400,7 @@
       {
        "name": "pattern",
        "kind": "string",
-       "description": "Word or phrase; '+' sums variants, '*' ends a prefix"
+       "description": "Word or phrase; '+' joins variants, '*' ends a prefix. Whole words, case- and accent-insensitive (no need to add accent variants); text matched by several variants counts once"
       },
       {
        "name": "by",
@@ -1062,7 +1062,7 @@
       {
        "name": "terms",
        "kind": "string",
-       "description": "An intervention enters if it uses ANY of these: comma- or '+'-separated, '*' ends a prefix, whole words, case- and accent-insensitive. Give Spanish AND Portuguese forms when BR or PT are in ('corrupción+corrupção')"
+       "description": "An intervention enters if it uses ANY of these: comma- or '+'-separated, '*' ends a prefix, whole words, case- and accent-insensitive (no need to add accent variants; text matched by several counts once toward min_occurrences). Give Spanish AND Portuguese forms when BR or PT are in ('corrupción+corrupção')"
       },
       {
        "name": "regex",
