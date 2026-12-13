@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.6.3 · 2026-12-13
+
+A feature in a patch release, so that luz-mcp's pin (`>=0.6.2,<0.7`) takes it.
 
 Each theme of a word network now says its **status** and **who sustains it**, in the dossier and in the report.
 
