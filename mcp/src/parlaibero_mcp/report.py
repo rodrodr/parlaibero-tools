@@ -10,8 +10,12 @@ every call.
 
 In the prose a number is a placeholder ({dominated:3}, {year:4:1934}…) that the engine fills; a bare number is
 reported, because the engine cannot vouch for it. A quote is a reference to an anchor of the codebook (its id_int,
-and its first words when the intervention has two anchors there), so the text printed is the anchor's. Seat lines
-carry the id, the date, the group and the stance, never the speaker. The verdicts rendered are 'theme' and
+and its first words when the intervention has two anchors there), so the text printed is the anchor's. A quote's
+seat line carries the id, the date, the group and the stance, never the speaker: the quote stands for the theme, not
+for a person. Who sustains each theme is said apart, from all the interventions it dominates: the groups
+over-represented in it and its first speakers by name, since the report is a working document for the researcher.
+Each theme also gets a status (stability, concentration, documents read in, the chair, who checked the reading),
+and a table puts every theme's status and sustainers side by side. The verdicts rendered are 'theme' and
 'artefact': a 'merge' or a 'split' is resolved in the codebook first, since the figures are the network's.
 """
 from __future__ import annotations
@@ -31,7 +35,7 @@ from .catalog import COUNTRIES
 
 SCHEMA = "parlaibero-report/1"
 STABILITY_RUNS = 20              # as theme_dossier's default, so the labels are the dossier's
-SPEAKER_CAVEAT = 0.2             # a theme whose first speaker gives this share or more needs a caveat
+SPEAKER_CAVEAT = themes.SPEAKER_LEAD   # a theme whose first speaker gives this share or more needs a caveat
 FEW_IN_SAMPLE = 5                # passages of the blind sample under which a theme's share cannot be read
 SHORT_LABEL = 32                 # longest row label of the figures
 PLACEHOLDER = re.compile(r"\{([A-Za-z_]+)((?::[^{}:]+)*)\}")
@@ -87,7 +91,33 @@ L10N = {
         "seg": ("Temas", "Artefactos", "Ningún tema"), "table": "Ver los datos en una tabla",
         "col_theme": "Tema", "col_n": "Intervenciones", "col_share": "Parte",
         "seat_theme": "tema {k} · {d} intervenciones ({p}) · {c} de ellas en {y} · estabilidad {s}, {lab}",
-        "seat_speaker": " · un orador da el {x}",
+        "status": "Estatuto:", "sustain": "Quién lo sostiene:",
+        "codes": {"robust": "estable", "moderate": "estabilidad moderada", "fragile": "frágil",
+                  "episode_speaker": "episodio: un orador da el {x}",
+                  "episode_session": "episodio: una sesión reúne el {x}", "led": "un orador da el {x}",
+                  "catch_all": "abarca casi toda la biblioteca", "documents": "documentos leídos en el acta: {x}",
+                  "chair": "presidencia: {x}",
+                  "chair_unknown": "presidencia no distinguible (el acta la nombra por la persona)",
+                  "review:independent": "lectura revisada por otro lector, a ciegas",
+                  "review:informed": "lectura revisada por otro lector que la conocía",
+                  "review:self": "lectura sin revisar por otro lector", "review:none": "revisión sin declarar"},
+        "sustain_group": "{g} ×{lift} ({x} del tema)", "sustain_no_group": "ninguno",
+        "sustain_groups": "grupos sobrerrepresentados: {list}", "sustain_speakers": "oradores: {list}",
+        "sustain_speaker": "{s} ({g}{chair}), {x}", "chair_mark": ", desde la presidencia",
+        "sustain_unlinked": "sin orador vinculado: {x}",
+        "h_glance": "Los temas de un vistazo",
+        "chair_note": "El acta de este país nombra a quien preside por su nombre, no por el cargo, así que no se "
+                      "puede saber qué parte de cada tema es de la presidencia: sus turnos cuentan como los del "
+                      "diputado que la ocupa.",
+        "glance": ("Tema", "Estatuto", "Grupos sobrerrepresentados", "Oradores principales"),
+        "m_who": "**Estatuto y quién lo sostiene:** todo se cuenta sobre las intervenciones que el tema domina. Un "
+                 "orador o una sesión que reúne la mitad o más lo convierte en episodio; un orador que da una quinta "
+                 "parte o más se señala. También se señala cuando el tema abarca casi toda la biblioteca (probablemente "
+                 "las palabras que la definieron) y cuando una quinta parte o más de sus intervenciones son documentos "
+                 "leídos en el acta (turnos de más de {long} palabras) o de la presidencia. «×1,4» es la parte del "
+                 "grupo en el tema dividida por su parte en la biblioteca: 1 es lo esperable por su tamaño; se "
+                 "ordenan los grupos con {m} intervenciones o más en el tema y se listan desde ×{lift}. Los oradores son los que más "
+                 "intervenciones del tema dan.",
         "stab": {"robust": "robusta", "moderate": "moderada", "fragile": "frágil"},
         "stance": {"affirms": "afirma", "contests": "discute", "cites": "cita"},
         "frame": "Marco {q0}{name}{q1}.", "careful": "Para leerlo con cuidado:", "terms": "Palabras del tema:",
@@ -159,7 +189,32 @@ L10N = {
         "seg": ("Temas", "Artefatos", "Nenhum tema"), "table": "Ver os dados numa tabela",
         "col_theme": "Tema", "col_n": "Intervenções", "col_share": "Parte",
         "seat_theme": "tema {k} · {d} intervenções ({p}) · {c} delas em {y} · estabilidade {s}, {lab}",
-        "seat_speaker": " · um orador dá {x}",
+        "status": "Estatuto:", "sustain": "Quem o sustenta:",
+        "codes": {"robust": "estável", "moderate": "estabilidade moderada", "fragile": "frágil",
+                  "episode_speaker": "episódio: um orador dá {x}",
+                  "episode_session": "episódio: uma sessão reúne {x}", "led": "um orador dá {x}",
+                  "catch_all": "abrange quase toda a biblioteca", "documents": "documentos lidos na ata: {x}",
+                  "chair": "presidência: {x}",
+                  "chair_unknown": "presidência não distinguível (a ata nomeia-a pela pessoa)",
+                  "review:independent": "leitura revista por outro leitor, às cegas",
+                  "review:informed": "leitura revista por outro leitor que a conhecia",
+                  "review:self": "leitura sem revisão de outro leitor", "review:none": "revisão não declarada"},
+        "sustain_group": "{g} ×{lift} ({x} do tema)", "sustain_no_group": "nenhum",
+        "sustain_groups": "grupos sobrerrepresentados: {list}", "sustain_speakers": "oradores: {list}",
+        "sustain_speaker": "{s} ({g}{chair}), {x}", "chair_mark": ", da presidência",
+        "sustain_unlinked": "sem orador vinculado: {x}",
+        "h_glance": "Os temas num relance",
+        "chair_note": "A ata deste país nomeia quem preside pelo nome, não pelo cargo, pelo que não se pode saber "
+                      "que parte de cada tema é da presidência: os seus turnos contam como os do deputado que a "
+                      "ocupa.",
+        "glance": ("Tema", "Estatuto", "Grupos sobrerrepresentados", "Oradores principais"),
+        "m_who": "**Estatuto e quem o sustenta:** tudo se conta sobre as intervenções que o tema domina. Um orador ou "
+                 "uma sessão que reúne metade ou mais faz dele um episódio; um orador que dá um quinto ou mais é "
+                 "assinalado. Também se assinala quando o tema abrange quase toda a biblioteca (provavelmente as "
+                 "palavras que a definiram) e quando um quinto ou mais das suas intervenções são documentos lidos na "
+                 "ata (turnos de mais de {long} palavras) ou da presidência. «×1,4» é a parte do grupo no tema "
+                 "dividida pela sua parte na biblioteca: 1 é o esperado pelo seu tamanho; ordenam-se os grupos com "
+                 "{m} intervenções ou mais no tema e listam-se a partir de ×{lift}. Os oradores são os que dão mais intervenções do tema.",
         "stab": {"robust": "robusta", "moderate": "moderada", "fragile": "frágil"},
         "stance": {"affirms": "afirma", "contests": "contesta", "cites": "cita"},
         "frame": "Enquadramento {q0}{name}{q1}.", "careful": "Para ler com cuidado:", "terms": "Palavras do tema:",
@@ -227,7 +282,31 @@ L10N = {
         "seg": ("Themes", "Artefacts", "No theme"), "table": "See the data as a table",
         "col_theme": "Theme", "col_n": "Interventions", "col_share": "Share",
         "seat_theme": "theme {k} · {d} interventions ({p}) · {c} of them in {y} · stability {s}, {lab}",
-        "seat_speaker": " · one speaker gives {x}",
+        "status": "Status:", "sustain": "Who sustains it:",
+        "codes": {"robust": "stable", "moderate": "moderately stable", "fragile": "fragile",
+                  "episode_speaker": "an episode: one speaker gives {x}",
+                  "episode_session": "an episode: one session holds {x}", "led": "one speaker gives {x}",
+                  "catch_all": "touches almost the whole library", "documents": "documents read into the record: {x}",
+                  "chair": "the chair: {x}",
+                  "chair_unknown": "the chair not told apart (the record names it by the person)",
+                  "review:independent": "reading checked blind by another reader",
+                  "review:informed": "reading checked by another reader who had seen it",
+                  "review:self": "reading not checked by another reader", "review:none": "check not declared"},
+        "sustain_group": "{g} ×{lift} ({x} of the theme)", "sustain_no_group": "none",
+        "sustain_groups": "over-represented groups: {list}", "sustain_speakers": "speakers: {list}",
+        "sustain_speaker": "{s} ({g}{chair}), {x}", "chair_mark": ", from the chair",
+        "sustain_unlinked": "no linked speaker: {x}",
+        "h_glance": "The themes at a glance",
+        "chair_note": "This country's record names whoever presides by name, not by office, so the chair's part of "
+                      "each theme cannot be told: its turns count as those of the deputy who holds it.",
+        "glance": ("Theme", "Status", "Over-represented groups", "First speakers"),
+        "m_who": "**Status and who sustains it:** everything is counted over the interventions the theme dominates. "
+                 "One speaker or session holding half or more makes it an episode; one speaker giving a fifth or more "
+                 "is said. It is also said when the theme touches almost the whole library (probably the words that "
+                 "defined it) and when a fifth or more of its interventions are documents read into the record "
+                 "(turns over {long} words) or the chair's. “×1.4” is the group's share of the theme over its share "
+                 "of the library: 1 is what its size would give; groups with {m} interventions or more in the theme "
+                 "are ranked, and listed from ×{lift}. The speakers are those who give most of the theme's interventions.",
         "stab": {"robust": "robust", "moderate": "moderate", "fragile": "fragile"},
         "stance": {"affirms": "affirms", "contests": "contests", "cites": "cites"},
         "frame": "Frame {q0}{name}{q1}.", "careful": "Read with care:", "terms": "The theme's words:",
@@ -320,7 +399,14 @@ def _facts(net: dict, entries: dict, docs: list[dict]) -> dict:
             F["by_period"][k][p] += 1
     stab = themes._stability(net, STABILITY_RUNS)
     F["stability"] = {k: stab[k - 1] for k in ids}
-    F["concentration"] = {k: themes._concentration([d for d in docs if d["dominant"] == k - 1]) for k in ids}
+    tdocs = {k: [d for d in docs if d["dominant"] == k - 1] for k in ids}
+    F["concentration"] = {k: themes._concentration(tdocs[k]) for k in ids}
+    known = F["chair_known"] = themes.chair_detectable(net["country"])
+    F["voice"] = {k: themes._voice(tdocs[k], known) for k in ids}
+    F["sustain"] = {k: themes._sustainers(tdocs[k], docs, known) for k in ids}
+    F["status"] = {k: themes.theme_status(F["stability"][k], F["concentration"][k], F["voice"][k],
+                                          F["touching"][k] / len(docs) if docs else 0,
+                                          review=str(entries[k].get("review") or "")) for k in ids}
     F["covered"] = sum(F["dom"][k] for k in F["subjects"])
     F["residual"] = sum(F["dom"][k] for k in F["artefacts"])
     F["none"] = F["dom"][0]
@@ -710,10 +796,10 @@ def _read_spec(spec: dict, F: dict, entries: dict, net: dict, docs: dict, cb_sha
         S.warnings += [f"{w}: frame {themes._norm(f.get('name'))!r} of the codebook is not in the report"
                        for f in e.get("frames") or [] if themes._norm(f.get("name")).lower() not in told]
         caveat = S.text(x.get("caveat"), f"{w} caveat")
-        st, c = F["stability"][k], F["concentration"][k]
-        if not caveat and (st["label"] != "robust" or c["top_speaker_share"] >= SPEAKER_CAVEAT or c["flags"]):
-            S.warnings.append(f"{w}: it is {st['label']} or one speaker gives {c['top_speaker_share']:.0%} of it, "
-                              "and its caveat is empty")
+        st, c, v = F["stability"][k], F["concentration"][k], F["voice"][k]
+        if not caveat and (st["label"] != "robust" or c["top_speaker_share"] >= SPEAKER_CAVEAT or c["flags"]
+                           or v["flags"]):
+            S.warnings.append(f"{w}: its status is {', '.join(F['status'][k])} and its caveat is empty")
         out["themes"][k] = {"label": themes._norm(e.get("label")), "short": short,
                             "about": S.text(x.get("about"), f"{w} about", True),
                             "lines": _lines(x.get("lines"), _anchors(e), S, f"{w} line"),
@@ -785,6 +871,40 @@ def _sample(cpath: Path, F: dict, out: dict, L: dict) -> str:
     return s
 
 
+def _status_text(k: int, F: dict, L: dict) -> str:
+    c, v = F["concentration"][k], F["voice"][k]
+    x = {"episode_speaker": c["top_speaker_share"], "episode_session": c["top_session_share"],
+         "led": c["top_speaker_share"],
+         "documents": v["long_turns_share"], "chair": v["chair_share"]}
+    return " · ".join(L["codes"][code].format(x=_pct(x.get(code, 0), 1, 0, L)) for code in F["status"][k]
+                      if code != "chair_unknown")         # a property of the country: said once, under the table
+
+
+def _groups_text(k: int, F: dict, out: dict, L: dict) -> str:
+    return ", ".join(L["sustain_group"].format(g=out["labels"].get(g["group"], g["group"]).replace("\n", " "),
+                                              lift=_dec(g["lift"], 1, L), x=_pct(g["share_of_theme"], 1, 0, L))
+                     for g in F["sustain"][k]["groups"])
+
+
+def _speakers_text(k: int, F: dict, L: dict, out: dict | None = None) -> str:
+    lab = (out or {}).get("labels") or {}
+    return "; ".join(L["sustain_speaker"].format(s=s["speaker"], g=lab.get(s["group"], s["group"]).replace("\n", " "),
+                                                chair=L["chair_mark"] if s["chair"] else "",
+                                                x=_pct(s["share"], 1, 0, L))
+                     for s in F["sustain"][k]["speakers"])
+
+
+def _who_text(k: int, F: dict, out: dict, L: dict) -> str:
+    sb = F["sustain"][k]
+    parts = [L["sustain_groups"].format(list=_groups_text(k, F, out, L)
+                                        or L["sustain_no_group"])]
+    if sb["speakers"]:
+        parts.append(L["sustain_speakers"].format(list=_speakers_text(k, F, L, out)))
+    if sb["unlinked"]:
+        parts.append(L["sustain_unlinked"].format(x=_pct(sb["unlinked_share"], 1, 0, L)))
+    return "; ".join(parts) + "."
+
+
 def _document(out: dict, F: dict, net: dict, entries: dict, files: dict, cpath: Path, n_quotes: int) -> list:
     L, N = L10N[out["language"]], F["N"]
     p = net["parameters"]
@@ -810,6 +930,11 @@ def _document(out: dict, F: dict, net: dict, entries: dict, files: dict, cpath: 
     if out["after"]["years"]:
         add("p", out["after"]["years"])
     add("h2", L["h_themes"])
+    add("grid", L["h_glance"], list(L["glance"]),
+        [[out["themes"][k]["short"], _status_text(k, F, L), _groups_text(k, F, out, L) or "—",
+          _speakers_text(k, F, L, out) or "—"] for _, ks in out["blocks"] for k in ks])
+    if not F["chair_known"]:
+        add("p", L["chair_note"])
     for title, ks in out["blocks"]:
         if title:
             add("h3b", title)
@@ -820,10 +945,10 @@ def _document(out: dict, F: dict, net: dict, entries: dict, files: dict, cpath: 
             seat = L["seat_theme"].format(k=k, d=_int(F["dom"][k], L), p=_pct(F["dom"][k], N, 0, L),
                                           c=_int(by.get(y, 0), L), y=y, s=_dec(st["mean_jaccard"], 2, L),
                                           lab=L["stab"][st["label"]])
-            if c["top_speaker_share"] >= SPEAKER_CAVEAT:
-                seat += L["seat_speaker"].format(x=_pct(c["top_speaker_share"], 1, 0, L))
             add("h3", t["label"])
             add("seat", seat)
+            add("labelled", L["status"], _status_text(k, F, L))
+            add("labelled", L["sustain"], _who_text(k, F, out, L))
             add("p", t["about"])
             for text, qs in t["lines"]:
                 if text:
@@ -864,7 +989,10 @@ def _document(out: dict, F: dict, net: dict, entries: dict, files: dict, cpath: 
                                      exclude=L["m_exclude"].format(terms=_join([f"{L['q'][0]}{x}{L['q'][1]}"
                                                                                    for x in exclude], L["nor"]))
                                      if exclude else ""),
-               L["m_dossier"].format(runs=STABILITY_RUNS), L["m_codebook"], L["m_check"], L["m_report"]])
+               L["m_dossier"].format(runs=STABILITY_RUNS),
+               L["m_who"].format(long=_int(themes.analysis.LONG_TURN, L), m=themes.MIN_SUSTAIN,
+                                 lift=_dec(themes.MIN_LIFT, 1, L)),
+               L["m_codebook"], L["m_check"], L["m_report"]])
     for x in out["method_notes"]:
         add("p", x)
     add("p", L["data"].format(citation=_citation(iso)))
@@ -974,6 +1102,10 @@ def _markdown(doc: list, fg: dict, F: dict, L: dict) -> str:
             out += [f"*{L['careful']}* {x[0]}", ""]
         elif kind == "terms":
             out += [f"{L['terms']} {x[0]}.", ""]
+        elif kind == "labelled":
+            out += [f"**{x[0]}** {x[1]}", ""]
+        elif kind == "grid":
+            out += [f"**{x[0]}**", "", _md_table(x[1], x[2], left=len(x[1])), ""]
         elif kind == "files":
             out += [_md_table(list(L["files"]), [[a, f"`{b}`"] for a, b in x[0]], left=2), ""]
     return "\n".join(out).rstrip() + "\n"
@@ -1225,6 +1357,13 @@ def _html(doc: list, fg: dict, F: dict, L: dict, lang: str, title: str) -> str:
             body.append(f'<p class="careful"><b>{html.escape(L["careful"])}</b> {_inline(x[0])}</p>')
         elif kind == "terms":
             body.append(f'<p class="terms">{html.escape(L["terms"])} {html.escape(x[0])}</p>')
+        elif kind == "labelled":
+            body.append(f'<p class="terms"><b>{html.escape(x[0])}</b> {html.escape(x[1])}</p>')
+        elif kind == "grid":
+            body.append(f'<div class="files"><p class="box-title">{html.escape(x[0])}</p><table><thead><tr>'
+                        + "".join(f'<th scope="col">{html.escape(h)}</th>' for h in x[1]) + "</tr></thead><tbody>"
+                        + "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in x[2])
+                        + "</tbody></table></div>")
         elif kind == "files":
             body.append('<div class="files"><table><thead><tr>' + "".join(f'<th scope="col">{html.escape(h)}</th>'
                                                                          for h in L["files"]) + "</tr></thead><tbody>"

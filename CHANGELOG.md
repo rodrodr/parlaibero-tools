@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+Each theme of a word network now says its **status** and **who sustains it**, in the dossier and in the report.
+
+- **Who sustains it.** Over the interventions the theme dominates: the groups with 5 or more, ranked by lift (their
+  share of the theme over their share of the library; listed from ×1.1, so the largest group does not top every
+  theme), and the first three speakers by name, with their group, their share and whether they speak mostly from
+  the chair. Speakers are told apart by `id_dep`, so declared homonyms stay two people. Interventions without a
+  linked speaker are counted.
+- **Voice.** The share of the theme's interventions that are turns over 10,000 words (documents read into the
+  record) and the chair's. `_rebuild` now reads `speaker_raw`, `id_dep` and `n_words`.
+- **The chair is not said to be 0 where the record does not name it.** The chair pattern reads the office in
+  `speaker_raw` («El señor PRESIDENTE»). El Salvador and Guatemala record it under the person's name
+  («DIPUTADO …»): the pattern catches 7 of 48,654 and 91 of 251,720 speech rows. Under 1 % of a country's speech,
+  the chair is reported as not told apart (one note under the report's table; `chair_share` None and status
+  `chair_unknown` in the dossier). Costa Rica (2.5 %) and Mexico (8.2 %) pass the threshold and may undercount it.
+- **Status.** Codes from the dossier's own thresholds: stability, `episode_speaker` / `episode_session`, `led`,
+  `catch_all`, `documents`, `chair`, and the codebook's review.
+- **Codebook field `review`** (optional): `independent`, `informed` or `self`, who checked a theme's reading.
+  Codebooks without it load and render as «not declared».
+- **The report** adds a table of the themes at a glance (status, over-represented groups, first speakers) and two
+  lines per theme. The speaker's name was kept out of the report until now; it appears only in the speakers line
+  and the table, never in a quote's seat line. The «one speaker gives X» suffix of the seat line moves to the status.
+  A missing caveat is also warned when the theme's voice is flagged.
+- Tests: status codes, lift ranking, the review field, the chair not told apart and the rendered lines.
+  Whole suite 102 passed; luz-mcp's 17 pass against this engine.
+
 ## 0.6.2 · 2026-11-27 · publicada en PyPI
 
 A fix: text matched by several `+` variants was counted once per variant. A patch release, so that luz-mcp's

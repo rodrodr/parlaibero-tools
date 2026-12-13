@@ -192,3 +192,56 @@ def test_agreement_and_prevalence_from_the_two_codings(words, tmp_path):
         assert lib["wilson_95"] == [round(x, 4) for x in themes.wilson(lib["with_label"], lib["coded"])]
     with pytest.raises(ValueError, match="does not hold this sample"):
         themes.check_codebook(cb, sample_size=19, human=paths["human"], agent=paths["agent"])
+
+
+def test_status_and_who_sustains_each_theme(words):
+    """Groups are ranked by lift (their share of the theme over their share of the library), so that the largest
+    group does not top every theme; speakers are named; the status is built from the dossier's own thresholds."""
+    ov = themes.theme_dossier(words)
+    for th in ov["themes"]:
+        sb = th["sustained_by"]
+        assert th["status"][0] in ("robust", "moderate", "fragile")
+        lifts = [g["lift"] for g in sb["groups"]]
+        assert lifts == sorted(lifts, reverse=True) and len(sb["groups"]) <= themes.TOP_SUSTAIN
+        for g in sb["groups"]:
+            assert g["interventions"] >= themes.MIN_SUSTAIN and g["group"] != themes.NO_GROUP
+            assert g["lift"] >= themes.MIN_LIFT
+            assert abs(g["share_of_theme"] / g["share_of_library"] - g["lift"]) < 0.05
+        shares = [s["share"] for s in sb["speakers"]]
+        assert shares == sorted(shares, reverse=True) and all(s["speaker"] for s in sb["speakers"])
+        assert set(th["voice"]) == {"long_turns_share", "chair_share", "flags"}
+
+
+def test_theme_status_codes():
+    stab = {"label": "robust"}
+    calm = {"flags": [], "top_speaker_share": 0.1}
+    quiet = {"long_turns_share": 0.0, "chair_share": 0.0}
+    assert themes.theme_status(stab, calm, quiet, 0.3) == ["robust"]
+    assert themes.theme_status(stab, {"top_speaker_share": 0.6, "top_session_share": 0.1}, quiet, 0.3) == \
+        ["robust", "episode_speaker"]
+    assert themes.theme_status(stab, {"top_speaker_share": 0.25, "top_session_share": 0.5}, quiet, 0.3) == \
+        ["robust", "led", "episode_session"]
+    assert themes.theme_status({"label": "fragile"}, {"flags": [], "top_speaker_share": 0.25},
+                               {"long_turns_share": 0.3, "chair_share": 0.2}, 0.95, review="") == \
+        ["fragile", "led", "catch_all", "documents", "chair", "review:none"]
+    assert themes.theme_status(stab, calm, quiet, 0.3, review="independent")[-1] == "review:independent"
+
+
+def test_the_review_field_is_optional_and_checked(words, tmp_path):
+    path = _filled(words, tmp_path)
+    cb = json.loads(Path(path).read_text(encoding="utf-8"))
+    assert cb["themes"][0]["review"] == "" and cb["values"]["review"] == list(themes.REVIEWS)
+    cb["themes"][0]["review"] = "by a friend"
+    Path(path).write_text(json.dumps(cb, ensure_ascii=False), encoding="utf-8")
+    r = themes.check_codebook(path, sample_size=10)
+    assert any("review must be" in e for e in r["errors"])
+
+
+def test_the_chair_is_not_said_to_be_zero_where_the_record_does_not_name_it():
+    v = themes._voice([{"long": False, "chair": False}] * 4, chair_known=False)
+    assert v["chair_share"] is None and v["flags"] == []
+    assert themes.theme_status({"label": "robust"}, {"top_speaker_share": 0.1}, v, 0.3) == ["robust", "chair_unknown"]
+    sb = themes._sustainers([{"group": "A", "speaker_name": "X", "id_dep": "1", "chair": False}] * 5
+                            + [{"group": "A", "speaker_name": "X", "id_dep": "2", "chair": False}] * 3,
+                            [{"group": "A"}] * 8 + [{"group": "B"}] * 8, chair_known=False)
+    assert [(s["id_dep"], s["interventions"], s["chair"]) for s in sb["speakers"]] == [("1", 5, None), ("2", 3, None)]

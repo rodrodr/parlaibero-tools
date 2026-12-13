@@ -947,11 +947,14 @@ def theme_dossier(
     """The evidence to READ the themes of a word network, so that a theme is more than a list of words. It
     rebuilds what the network read and proves it (every theme's interventions equal the file's), then gives
     per theme: core and bridge terms, links to other themes, who sustains it (speakers, sessions: a theme held by
-    one debate is an episode), its profile by year, the words each group says more inside it (a first hint of
+    one debate is an episode; the groups over-represented in it against the library and its first speakers by
+    name), how much of it is documents read into the record or the chair, a status built from all of these and
+    its stability, its profile by year, the words each group says more inside it (a first hint of
     frames), its stability when Leiden is re-run, and a reading sample stratified by group and year with
     passages cut from the record. Writes the dossier (JSON, Markdown) and a codebook template; read each theme
     with theme=k, fill the codebook (verdict, label, definition, anchors with verbatim quotes, frames with
-    stance) and check it with check_codebook. Method: parlaibero://methods/networks § 4."""
+    stance, and optionally review: who checked the reading) and check it with check_codebook. Method:
+    parlaibero://methods/networks § 4."""
     return themes.theme_dossier(network, theme=theme, sample=sample, n_passages=passages, window=window,
                                 group_by=group_by, stability_runs=stability_runs, seed=seed, output_dir=output_dir,
                                 overwrite=overwrite)
@@ -999,8 +1002,9 @@ def theme_report(
     the themes in blocks with their frames and quotes, caveats, next steps). With `report` it checks the spec
     (every figure is a placeholder the engine fills, every quote an anchor of the codebook found verbatim in the
     record now, every codable theme in the report once; bare numbers, missing caveats and names are warned)
-    and, without errors, writes the report as Markdown and HTML (three figures with their tables, the seat of
-    every quote, what is measured and what is reading, the method and the citation) and a _check.json. It
+    and, without errors, writes the report as Markdown and HTML (three figures with their tables, a table of
+    the themes at a glance, each theme's status and who sustains it, the seat of every quote, what is measured
+    and what is reading, the method and the citation) and a _check.json. It
     refuses a codebook with merge or split verdicts or a network that no longer matches. No language model
     runs here: the prose is yours. Method: parlaibero://methods/networks § 4."""
     return reportmod.theme_report(codebook, report=report, group_by=group_by, language=language,

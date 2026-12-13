@@ -270,6 +270,17 @@ because the library or the data changed. Themes keep the page's numbers. Per the
   the library (`library_create`'s terms); leave them out with `exclude` and build the network again;
 - **who sustains it**, over the interventions it dominates: speakers, sessions, and the share of the first speaker
   and of the first session. Half or more from one speaker or one session is flagged: an episode, not a theme;
+- **who sustains it by group**: the groups with 5 interventions or more in it, ranked by **lift**, their share of
+  the theme over their share of the library (1 is what their size would give; listed from 1.1), so that the
+  largest group does not top every theme; and its **first three speakers**, by name, with their group, their share
+  and whether they speak mostly from the chair. Interventions without a linked speaker are counted, not dropped;
+- its **voice**: the share of its interventions that are turns over 10,000 words (mostly documents read into the
+  record, as `max_turn_words`) and the chair's (as `exclude_chair`). A fifth or more of either is flagged. The
+  chair is read from the office in `speaker_raw`; where that catches under 1 % of the country's speech (El Salvador,
+  Guatemala: the record names the person) its share is not given, and the report says so once;
+- its **status**, codes built from the thresholds above: `robust`, `moderate` or `fragile`; `episode_speaker` or
+  `episode_session` (half or more); `led` (one speaker gives a fifth or more); `catch_all` (it touches 90 % of the
+  library); `documents` and `chair` (a fifth or more);
 - its **profile by year**: interventions, and their share of the year's;
 - the **words of each group inside the theme**: signed G² of the group against the rest of the theme (the network's
   threshold, 5 occurrences, groups with 5 interventions or more). Groups that share the theme's nouns and differ
@@ -296,7 +307,11 @@ One entry per theme, with the page's numbers:
 - for a theme: `label`, `definition`, `include`, `exclude`, and `anchors`: an `id_int` and a quote copied
   **verbatim**, contiguous and of five words or more;
 - `frames`: each with a `name`, at least one of `problem`, `cause`, `evaluation` and `remedy`, the `groups` that
-  use it, and anchors with a `stance`: `affirms`, `contests` or `cites`.
+  use it, and anchors with a `stance`: `affirms`, `contests` or `cites`;
+- `review` (optional): who checked this theme's reading. `independent`: another reader (a person, or an agent in a
+  fresh context) wrote a verdict and label from the dossier without seeing this one, and the two were reconciled;
+  `informed`: another reader checked it having seen it; `self`: only whoever wrote it. Empty when it is not
+  declared; the report says so. Codebooks written before it existed load unchanged.
 
 The template records the network file and its checksums, and who read it (`who`, `model`, `date`).
 
@@ -390,6 +405,11 @@ The engine writes:
 
   The two heatmaps use five quantile classes; an empty cell is a zero, and the highest value of each row is printed.
   Years and groups under `min_year` and `min_group` interventions are left out and listed;
+- **the themes at a glance**: a table with each theme's status, the groups over-represented in it and its first
+  speakers; and in each theme's section the same as two lines, **Status** and **Who sustains it**, counted over the
+  interventions it dominates. The quotes' seat lines still never name the speaker: a quote stands for the theme,
+  the speakers line says who carries it. The report is a working document for the researcher; pieces for the
+  public take party, chamber and date, not names;
 - **each theme's core terms**;
 - **the method**: the network's parameters, the dominance rule, the stability and the reading;
 - **the dataset's citation**, with its version;

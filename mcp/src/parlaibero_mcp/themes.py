@@ -6,7 +6,10 @@ theme_dossier(network): from a saved <library>_words.json it rebuilds the rows a
 proves it (each theme's interventions and dominated words must equal the file's). Per theme: core and bridge terms,
 links to other themes, who sustains it (speakers, sessions), its profile by year, the words that distinguish each
 group inside it (signed G²), a reading sample stratified by group and year with passages cut from the record's text,
-and its stability when Leiden is re-run on the saved graph. It writes a codebook template for the agent to fill.
+and its stability when Leiden is re-run on the saved graph. Each theme also gets a status (stability, whether one
+speaker or session carries it, whether it is the library's own definition, how much of it is documents read into the
+record or the chair) and who sustains it: the groups over-represented in it against the library, and its first
+speakers by name. It writes a codebook template for the agent to fill.
 
 check_codebook(codebook): checks the filled codebook (schema, theme numbers, every anchor's id and verbatim quote
 against the record), draws a blind sample of passages to code by hand and by the agent, and with both codings gives
@@ -39,6 +42,13 @@ MIN_QUOTE_WORDS = 5
 PASSAGE_CHARS = 900
 MIN_GROUP_CODED = 10            # coded passages under which a group's share is marked too few to read
 CATCH_ALL = 0.9                  # share of the library a theme touches above which it is probably its definition
+SPEAKER_LEAD = 0.2               # share of a theme's interventions from its first speaker that is said in its status
+VOICE_FLAG = 0.2                 # share of a theme's interventions that are documents read in or the chair, said too
+MIN_SUSTAIN = 5                  # interventions a group needs in a theme to be ranked among those that sustain it
+CHAIR_DETECTABLE = 0.01          # share of a country's speech the chair pattern must catch for the chair to be told apart
+MIN_LIFT = 1.1                   # share of the theme over share of the library from which a group is over-represented
+TOP_SUSTAIN = 3                  # groups and speakers listed as sustaining a theme
+REVIEWS = ("independent", "informed", "self")   # who checked a theme's reading (codebook field 'review', optional)
 PROTOTYPES = 3                   # interventions the network ranks first for a theme (BM25), read before the sample
 NO_GROUP = "(no group)"
 Z95 = 1.959964
@@ -53,6 +63,9 @@ Read each theme with theme_dossier(network, theme=k), then fill the codebook fil
    the groups that use it and anchors whose stance says whether the speaker affirms the frame, contests it or only
    cites it. A count of a frame's words cannot tell these apart; the stance can.
 4. Base every claim on the dossier's passages; a theme flagged as concentrated or fragile needs saying so.
+   review (optional): who checked this theme's reading. 'independent': another reader (a person, or an agent in a
+   fresh context) wrote a verdict and label from the dossier without seeing this one, and the two were reconciled;
+   'informed': another reader checked it having seen it; 'self': only whoever wrote it. Leave it empty if unknown.
 Then run check_codebook(codebook): it verifies every quote against the record and draws the sample to code.
 5. Report: theme_report(codebook) writes a spec template; write the interpretation there for the researcher (figures
    as placeholders, quotes as references to the codebook's anchors) and render it with theme_report(codebook,
@@ -112,7 +125,8 @@ def _rebuild(net: dict, group_by: str) -> list[dict]:
     params: list = []
     where = f.where(params, alias="i")
     cols, rows, truncated = store.run_query(
-        f"SELECT i.row_n, i.id_int, i.id_session, i.date, i.speaker_name, i.party, i.{group_by} AS grp, i.text "
+        f"SELECT i.row_n, i.id_int, i.id_session, i.date, i.speaker_raw, i.id_dep, i.speaker_name, i.party, "
+        f"i.{group_by} AS grp, i.n_words, i.text "
         f"FROM interventions i WHERE true{where} ORDER BY i.country, i.row_n", params,
         max_rows=networks.MAX_ROWS, timeout_s=networks.TIME_BUDGET_S)
     if truncated:
@@ -126,6 +140,9 @@ def _rebuild(net: dict, group_by: str) -> list[dict]:
         g = str(d["grp"] or "").strip()
         d["group"] = NO_GROUP if not g or re.fullmatch(r"(\?|sin identificar)", g, re.I) else g   # as the network
         d["year"] = str(d["date"])[:4] if d["date"] else "?"
+        raw = d["speaker_raw"] or ""
+        d["chair"] = bool(_CHAIR.search(raw)) and not _NOT_CHAIR.search(raw)        # as exclude_chair
+        d["long"] = (d["n_words"] or 0) > analysis.LONG_TURN                       # as max_turn_words
         docs.append(d)
     _assign(net, docs)
     _self_check(net, docs)
@@ -233,6 +250,100 @@ def _concentration(tdocs: list[dict]) -> dict:
     if n and n_se / n >= CONCENTRATED:
         out["flags"].append(f"one session holds {n_se / n:.0%} of its interventions")
     return out
+
+
+_CHAIR, _NOT_CHAIR = re.compile(analysis.CHAIR_RX), re.compile(analysis.NOT_CHAIR_RX)
+
+
+_DETECTABLE: dict[tuple, bool] = {}
+
+
+def chair_detectable(iso: str) -> bool:
+    """Whether the record of a country names the chair by its office in speaker_raw («El señor PRESIDENTE»), as
+    the chair pattern needs. Some record it under the person's name («DIPUTADO …»): there a share of 0 would be
+    false, so the chair is said to be not told apart. Measured once per country over its speech."""
+    key = (str(store.DB), store.DB.stat().st_mtime if store.DB.exists() else None, iso)   # a re-import measures again
+    if key not in _DETECTABLE:
+        _, rows, _ = store.run_query(
+            "SELECT count(*), count(*) FILTER (WHERE regexp_matches(coalesce(speaker_raw, ''), ?) AND NOT "
+            "regexp_matches(coalesce(speaker_raw, ''), ?)) FROM interventions WHERE country = ? AND dm_speech = 1",
+            [analysis.CHAIR_RX, analysis.NOT_CHAIR_RX, iso], max_rows=1)
+        n, ch = rows[0] if rows else (0, 0)
+        _DETECTABLE[key] = bool(n) and ch / n >= CHAIR_DETECTABLE
+    return _DETECTABLE[key]
+
+
+def _voice(tdocs: list[dict], chair_known: bool = True) -> dict:
+    """How much of a theme is not a deputy's own speech: turns over LONG_TURN words (mostly documents read into the
+    record) and the chair, each as a share of the theme's interventions. Where the record does not name the chair
+    (chair_known False) its share is None, not 0."""
+    n = len(tdocs)
+    lg, ch = sum(d["long"] for d in tdocs), sum(d["chair"] for d in tdocs)
+    out = {"interventions": n, "long_turns": lg, "long_turns_share": round(lg / n, 3) if n else 0,
+           "chair": ch if chair_known else None,
+           "chair_share": (round(ch / n, 3) if n else 0) if chair_known else None, "flags": []}
+    if n and lg / n >= VOICE_FLAG:
+        out["flags"].append(f"{lg / n:.0%} of its interventions are turns over {analysis.LONG_TURN:,} words "
+                            "(documents read into the record)")
+    if chair_known and n and ch / n >= VOICE_FLAG:
+        out["flags"].append(f"{ch / n:.0%} of its interventions are the chair's")
+    return out
+
+
+def _sustainers(tdocs: list[dict], docs: list[dict], chair_known: bool = True) -> dict:
+    """Who sustains a theme. Groups: those with MIN_SUSTAIN interventions or more in it, ranked by lift, their share
+    of the theme over their share of the library (1 = as expected from their size), so that the largest group does
+    not top every theme; only those at MIN_LIFT or more are listed. Speakers: the first by interventions, by name, with their group and whether they speak
+    mostly from the chair (None where the record does not name the chair). Speakers are told apart by id_dep, so
+    that two deputies with one name stay two. Interventions without a linked speaker are counted, not dropped."""
+    n, N = len(tdocs), len(docs)
+    lib, th = Counter(d["group"] for d in docs), Counter(d["group"] for d in tdocs)
+    groups = [{"group": g, "interventions": c, "share_of_theme": round(c / n, 3),
+               "share_of_library": round(lib[g] / N, 3), "lift": round((c / n) / (lib[g] / N), 2)}
+              for g, c in th.items() if g != NO_GROUP and c >= MIN_SUSTAIN]
+    groups = [g for g in groups if g["lift"] >= MIN_LIFT]
+    groups.sort(key=lambda x: (-x["lift"], -x["interventions"], x["group"]))
+    by = defaultdict(list)
+    for d in tdocs:
+        if d["speaker_name"]:
+            by[d.get("id_dep") or d["speaker_name"]].append(d)
+    speakers = [{"speaker": ds[0]["speaker_name"], "id_dep": ds[0].get("id_dep"),
+                 "group": Counter(d["group"] for d in ds).most_common(1)[0][0],
+                 "interventions": len(ds), "share": round(len(ds) / n, 3),
+                 "chair": (sum(d["chair"] for d in ds) * 2 > len(ds)) if chair_known else None}
+                for _, ds in sorted(by.items(), key=lambda z: (-len(z[1]), z[0]))[:TOP_SUSTAIN]]
+    unlinked = sum(1 for d in tdocs if not d["speaker_name"])
+    return {"groups": groups[:TOP_SUSTAIN], "groups_ranked": len(groups), "speakers": speakers,
+            "unlinked": unlinked, "unlinked_share": round(unlinked / n, 3) if n else 0,
+            "no_group": th[NO_GROUP], "no_group_share": round(th[NO_GROUP] / n, 3) if n else 0}
+
+
+def theme_status(stability: dict, concentration: dict, voice: dict, touching_share: float,
+           review: str | None = None) -> list[str]:
+    """A theme's status as codes, from the dossier's own thresholds: its stability label, then 'episode' (one
+    speaker, 'episode_speaker', or one session, 'episode_session', holds half or more), 'led' (its first speaker
+    gives SPEAKER_LEAD or more), 'catch_all' (it
+    touches CATCH_ALL of the library), 'documents' and 'chair' (VOICE_FLAG or more of its interventions), and the
+    codebook's review ('review:independent', 'review:informed', 'review:self' or 'review:none'). Where the
+    record does not name the chair (its share is None), 'chair_unknown'."""
+    codes = [stability["label"]]
+    if concentration["top_speaker_share"] >= CONCENTRATED:
+        codes.append("episode_speaker")
+    elif concentration["top_speaker_share"] >= SPEAKER_LEAD:
+        codes.append("led")
+    if concentration.get("top_session_share", 0) >= CONCENTRATED:
+        codes.append("episode_session")
+    if touching_share >= CATCH_ALL:
+        codes.append("catch_all")
+    if voice["long_turns_share"] >= VOICE_FLAG:
+        codes.append("documents")
+    if voice["chair_share"] is None:
+        codes.append("chair_unknown")
+    elif voice["chair_share"] >= VOICE_FLAG:
+        codes.append("chair")
+    if review is not None:
+        codes.append(f"review:{review or 'none'}")
+    return codes
 
 
 def _years(tdocs: list[dict], docs: list[dict]) -> list[dict]:
@@ -406,6 +517,7 @@ def _build(path: Path, net: dict, sample: int, n_passages: int, window: int, gro
     display = {n["term"]: n["display"] for n in net["nodes"]}
     outside, between = _links(net)
     stab = _stability(net, runs)
+    chair_known = chair_detectable(iso)
     g2_min = float(net["parameters"].get("g2_min") or 10.83)
     node = {n["i"]: n for n in net["nodes"]}
     themes = []
@@ -453,11 +565,15 @@ def _build(path: Path, net: dict, sample: int, n_passages: int, window: int, gro
                       "words that define the library; leave them out with exclude and build the network again"]
                      if t["interventions"] >= CATCH_ALL * net["N"] else [],
             "concentration": _concentration(tdocs),
+            "voice": _voice(tdocs, chair_known),
+            "sustained_by": _sustainers(tdocs, docs, chair_known),
             "years": _years(tdocs, docs),
             "groups": _group_words(tdocs, lang, g2_min),
             "stability": stab[k],
             "reading": reading,
         })
+        th = themes[-1]
+        th["status"] = theme_status(th["stability"], th["concentration"], th["voice"], t["interventions"] / net["N"])
     shown = networks._display_forms(iso, sorted({x["term"] for th in themes for g in th["groups"]
                                                  for x in g["distinctive"] if " " not in x["term"]}))
     for th in themes:
@@ -483,7 +599,7 @@ def _build(path: Path, net: dict, sample: int, n_passages: int, window: int, gro
 
 
 def _overview(th: dict) -> dict:
-    return {"theme": th["theme"], "page_label": th["page_label"], "n_terms": th["n_terms"],
+    return {"theme": th["theme"], "page_label": th["page_label"], "status": th["status"], "n_terms": th["n_terms"],
             "interventions": th["interventions"], "notes": th["notes"],
             "core_terms": [x["term"] for x in th["core_terms"][:8]],
             "bridge_terms": [x["term"] for x in th["bridge_terms"][:3]], "linked_themes": th["linked_themes"],
@@ -491,6 +607,8 @@ def _overview(th: dict) -> dict:
                                                                  "top_session_share", "flags")},
             "stability": {k: th["stability"][k] for k in ("label", "mean_jaccard", "reproduced",
                                                           "at_0.6_resolution_joins", "at_1.6_resolution_pieces")},
+            "voice": {k: th["voice"][k] for k in ("long_turns_share", "chair_share", "flags")},
+            "sustained_by": th["sustained_by"],
             "groups": [{"group": g["group"], "interventions": g["interventions"],
                         "distinctive": [x["term"] for x in g["distinctive"][:5]]} for g in th["groups"]],
             "reading_sample": len(th["reading"])}
@@ -502,16 +620,29 @@ def _template(dossier: dict) -> dict:
         "network": {"file": dossier["network"], "library": dossier["library"], "country": dossier["country"],
                     "N": dossier["N"], "checksums": dossier["checksums"]},
         "reader": {"who": "", "model": "", "date": "", "notes": ""},
-        "values": {"verdict": list(VERDICTS), "stance": list(STANCES)},
+        "values": {"verdict": list(VERDICTS), "stance": list(STANCES), "review": list(REVIEWS)},
         "themes": [{"theme": th["theme"], "page_label": th["page_label"], "verdict": "", "merge_with": [],
-                    "label": "", "definition": "", "include": "", "exclude": "", "anchors": [], "frames": []}
+                    "label": "", "definition": "", "include": "", "exclude": "", "anchors": [], "frames": [],
+                    "review": ""}
                    for th in dossier["themes"]],
         "example_entry": {
             "theme": 0, "verdict": "theme", "merge_with": [], "label": "…", "definition": "…", "include": "…",
             "exclude": "…", "anchors": [{"id_int": "…", "quote": "five or more words copied verbatim"}],
             "frames": [{"name": "…", "problem": "…", "cause": "…", "evaluation": "…", "remedy": "…",
-                        "groups": ["…"], "anchors": [{"id_int": "…", "quote": "…", "stance": "affirms"}]}]},
+                        "groups": ["…"], "anchors": [{"id_int": "…", "quote": "…", "stance": "affirms"}]}],
+            "review": "self"},
     }
+
+
+def _sustained_md(sb: dict, v: dict) -> str:
+    g = "; ".join(f"{x['group']} ×{x['lift']} ({x['share_of_theme']:.0%} of the theme, {x['share_of_library']:.0%} of "
+                  "the library)" for x in sb["groups"]) or f"no group with {MIN_SUSTAIN} interventions or more"
+    sp = "; ".join(f"{x['speaker']} ({x['group']}{', chair' if x['chair'] else ''}) {x['share']:.0%}"
+                   for x in sb["speakers"]) or "none linked"
+    return (f"**Groups over-represented in it:** {g}. **First speakers:** {sp}. Without a linked speaker: "
+            f"{sb['unlinked_share']:.0%}. Documents read in: {v['long_turns_share']:.0%}; the chair: "
+            + (f"{v['chair_share']:.0%}." if v["chair_share"] is not None else "not told apart in this record (it "
+               "names the chair by the person, not the office).") + (" **" + "; ".join(v["flags"]) + ".**" if v["flags"] else ""))
 
 
 def _markdown(dz: dict) -> str:
@@ -521,7 +652,8 @@ def _markdown(dz: dict) -> str:
         c, s = th["concentration"], th["stability"]
         L += [f"## Theme {th['theme']} · {th['page_label']}", "",
               f"{th['n_terms']} terms · {th['interventions']['touching']} interventions touch it, "
-              f"{th['interventions']['dominated']} are dominated by it · stability: {s['label']} (mean Jaccard "
+              f"{th['interventions']['dominated']} are dominated by it · status: {', '.join(th['status'])} · "
+              f"stability: {s['label']} (mean Jaccard "
               f"{s['mean_jaccard']} over {s['runs']} seeds; at 0.6γ joins {s['at_0.6_resolution_joins'] or 'no other'}; "
               f"at 1.6γ {s['at_1.6_resolution_pieces']} piece(s))", "",
               *[x for n in th["notes"] for x in (f"**Note:** {n}.", "")],
@@ -531,6 +663,7 @@ def _markdown(dz: dict) -> str:
               f"**Who sustains it** ({th['interventions']['basis']}): {c['speakers']} speakers, {c['sessions']} "
               f"sessions; the first speaker gives {c['top_speaker_share']:.0%}, the first session holds "
               f"{c['top_session_share']:.0%}." + (" **" + "; ".join(c["flags"]) + ".**" if c["flags"] else ""), "",
+              _sustained_md(th["sustained_by"], th["voice"]), "",
               "**By year:** " + ", ".join(f"{y['year']} {y['interventions']} ({y['pct_of_year']} %)" for y in th["years"]),
               ""]
         if th["groups"]:
@@ -660,6 +793,8 @@ def _validate(cb: dict, n_themes: int) -> tuple[list[str], list[str], list[dict]
             for fld in ("label", "definition"):
                 if not _norm(e.get(fld)):
                     errors.append(f"{where}: {fld} is empty")
+        if (e.get("review") or "") not in ("",) + REVIEWS:
+            errors.append(f"{where}: review must be empty or one of {', '.join(REVIEWS)}")
         if v == "theme":
             codable.append(k)
             labels[_norm(e.get("label")).lower()] += 1

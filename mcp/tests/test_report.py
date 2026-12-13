@@ -152,3 +152,21 @@ def test_the_server_tool_passes_its_arguments(codebook, tmp_path):
     assert json.loads(Path(t["report"]).read_text(encoding="utf-8"))["language"] == "pt"
     r = S.theme_report(codebook["path"], report=str(_spec(codebook, tmp_path)))
     assert r["ok"] and r["quotes"] == 2
+
+
+def test_each_theme_says_its_status_and_who_sustains_it(codebook, words, tmp_path):
+    cb = json.loads(Path(codebook["path"]).read_text(encoding="utf-8"))
+    cb["themes"][0]["review"] = "independent"
+    Path(codebook["path"]).write_text(json.dumps(cb, ensure_ascii=False), encoding="utf-8")
+    r = report.theme_report(codebook["path"], report=str(_spec(codebook, tmp_path)))
+    assert r["ok"], r["errors"]
+    md = (tmp_path / "spec.md").read_text(encoding="utf-8")
+    html = (tmp_path / "spec.html").read_text(encoding="utf-8")
+    sb = themes.theme_dossier(words, theme=1)["theme"]["sustained_by"]
+    assert "**The themes at a glance**" in md and "| Theme | Status | Over-represented groups | First speakers |" in md
+    assert "**Status:**" in md and "reading checked blind by another reader" in md and "**Who sustains it:**" in md
+    if sb["speakers"]:      # the first speaker is named, outside the quotes' seat lines
+        assert sb["speakers"][0]["speaker"] in md and sb["speakers"][0]["speaker"] in html
+    if sb["groups"]:
+        assert f"{sb['groups'][0]['group']} ×" in md
+    assert "**Status and who sustains it:**" in md
