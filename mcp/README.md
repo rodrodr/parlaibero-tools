@@ -5,9 +5,11 @@ An [MCP](https://modelcontextprotocol.io) server that gives AI agents access to 
 linked to their deputies, deposited in [Harvard Dataverse](https://dataverse.harvard.edu/dataverse/parlaibero)
 (CC BY 4.0, one DOI per country).
 
-The server downloads each country's dataset once (MD5-verified, straight from Dataverse), loads it
+The server downloads each country's dataset once (MD5-verified, straight from Dataverse, or from an
+[exact copy](https://github.com/rodrodr/parlaibero-datos) when Dataverse does not answer), loads it
 into a local [DuckDB](https://duckdb.org) database and exposes tools to search, count and read it.
-Nothing is sent anywhere: the only requests are plain GETs to Dataverse and, for the word network, to the
+Nothing is sent anywhere: the only requests are plain GETs to Dataverse, to that
+copy on GitHub if Dataverse fails and, for the word network, to the
 Diarios Explorer's site for its expression tables.
 
 **New here?** The [tutorial](https://tools.parlaibero.es/#en) follows four complete studies, from the
@@ -263,6 +265,7 @@ from them after an upgrade, and without them a country has to be downloaded agai
 |---|---|---|
 | `PARLAIBERO_HOME` | `~/.parlaibero` | where downloads and the database live |
 | `PARLAIBERO_DATAVERSE_URL` | `https://dataverse.harvard.edu` | Dataverse installation |
+| `PARLAIBERO_MIRROR_URL` | index of `rodrodr/parlaibero-datos` | the copy used when Dataverse fails; empty turns it off |
 | `PARLAIBERO_LOG` | `1` | `0` turns off the query log (`~/.parlaibero/query_log.jsonl`) |
 
 ## License

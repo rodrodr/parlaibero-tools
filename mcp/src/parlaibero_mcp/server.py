@@ -220,6 +220,8 @@ def list_countries() -> dict:
             s = dataverse.summary(doi)
             item.update(title=s["title"], published_version=s["version"],
                         download_mb=round(sum(f["size"] or 0 for f in s["files"]) / 2**20))
+            if s["source"] == "mirror":
+                item["served_from"] = "mirror (Harvard Dataverse is not answering; same files, same checksums)"
         except Exception as e:  # offline: still report what is local
             item["remote_error"] = str(e)
         item["downloaded"] = local.get(iso)
@@ -314,7 +316,8 @@ async def download_country(
     force: Annotated[bool, Field(description="Re-download even if the local copy is current")] = False,
 ) -> dict:
     """Download a country's dataset from Harvard Dataverse (MD5-verified) and load it into the
-    local database. Skips files already current. Large countries (BR, MX, ES, PT, EC) are
+    local database. If Dataverse is down, the same files come from a mirror, checked against the
+    same MD5 (`files_from_mirror`); cite the DOI either way. Skips files already current. Large countries (BR, MX, ES, PT, EC) are
     1-1.5 GB: if the client times out, run `parlaibero-mcp download XX` in a terminal instead."""
     iso = normalize_iso(country)
 

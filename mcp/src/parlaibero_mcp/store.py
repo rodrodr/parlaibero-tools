@@ -281,7 +281,8 @@ def download_country(country: str, force: bool = False,
     folder.mkdir(parents=True, exist_ok=True)
     stamp = folder / ".version"
     current = stamp.read_text().strip() if stamp.exists() else None
-    downloaded = []
+    dataverse.keep_newer(current, info)
+    downloaded, mirrored = [], []
     for f in info["files"]:
         dest = folder / f["filename"]
         if dest.exists() and not force and current == info["version"] and \
@@ -290,6 +291,8 @@ def download_country(country: str, force: bool = False,
         cb = (lambda done, total, name=f["filename"]: progress(name, done, total)) if progress else None
         dataverse.download(f["id"], dest, f["md5"], cb)
         downloaded.append(f["filename"])
+        if f["md5"] in dataverse.MIRRORED:
+            mirrored.append(f["filename"])
     stamp.write_text(info["version"])
     # the bibliographic record of exactly this edition, for library exports (works offline later)
     (folder / ".source.json").write_text(json.dumps(dataverse.source_record(doi), ensure_ascii=False, indent=1),
@@ -297,6 +300,7 @@ def download_country(country: str, force: bool = False,
     result = import_country(iso, folder, source=f"Harvard Dataverse doi:{doi} v{info['version']}",
                             version=info["version"], title=info["title"])
     result["downloaded_files"] = downloaded
+    result["files_from_mirror"] = mirrored      # same files and checksums; Dataverse was not serving them
     return result
 
 

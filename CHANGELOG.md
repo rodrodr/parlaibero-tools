@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.4 · 2026-12-29
+
+**The data can be downloaded when Harvard Dataverse is down.** Until now every download, the catalogue, the
+documentation and the citations failed with it (under maintenance it answers with a web page, and the error said
+«Expecting value: line 1 column 1»). Dataverse is still asked first; if it fails, the same call is served from
+[parlaibero-datos](https://github.com/rodrodr/parlaibero-datos), an exact copy of the published files.
+
+- A mirrored file is looked up by its MD5 and checked against it, so a file of another edition is never served in
+  its place. If the mirror holds an older edition than the one already downloaded, the local copy is kept.
+- `download_country` returns `files_from_mirror`, and `list_countries` says `served_from` when it applies. The
+  citation is the same: the DOI and its version.
+- After a failure Dataverse is left alone for five minutes, so 16 countries do not wait for it 16 times.
+- `PARLAIBERO_MIRROR_URL` points to another index; empty, it turns the mirror off.
+
 ## Claude Desktop extension · 2026-12-29
 
 `extension/`: the connector (0.6.3, unchanged) as a `.mcpb` file that installs in Claude Desktop with a double click,
