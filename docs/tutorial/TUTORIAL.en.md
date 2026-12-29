@@ -15,14 +15,17 @@ and 21 Claude Code skills to build it.
 `parlaibero-mcp` · an MCP server with 34 tools
 
 Your agent (Claude, the ChatGPT desktop app, Codex, Cursor…) downloads the datasets from Harvard Dataverse and then
-searches, counts and reads the sittings on your computer. No programming is needed: you ask in words. You need
+searches, counts and reads the sittings on your computer. No programming is needed: you ask in words.
+
+In Claude Desktop, [download the extension](https://github.com/rodrodr/parlaibero-tools/releases/latest/download/ParlaIbero.mcpb)
+and double-click it: there is nothing else to install. Other programs need
 [uv](https://docs.astral.sh/uv/getting-started/installation/); in Claude Code:
 
 ```bash
 claude mcp add parlaibero -s user -- uvx parlaibero-mcp
 ```
 
-In Claude Desktop, Cursor, Gemini CLI and most clients, this block goes in their configuration (the other variants are
+In Cursor, Gemini CLI and most clients, this block goes in their configuration (the other variants are
 in the [README](../../mcp/README.md)):
 
 ```json

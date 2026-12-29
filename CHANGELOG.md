@@ -1,5 +1,10 @@
 # Changelog
 
+## Claude Desktop extension · 2026-12-29
+
+`extension/`: the connector (0.6.3, unchanged) as a `.mcpb` file that installs in Claude Desktop with a double click,
+attached to the GitHub release. The same builder makes the one for luz-mcp. READMEs and tutorial put it first.
+
 ## 0.6.3 · 2026-12-13
 
 A feature in a patch release, so that luz-mcp's pin (`>=0.6.2,<0.7`) takes it.

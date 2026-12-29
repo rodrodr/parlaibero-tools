@@ -15,14 +15,17 @@ desde un agente de IA y 21 skills de Claude Code para construirlo.
 `parlaibero-mcp` · un servidor MCP con 34 herramientas
 
 Tu agente (Claude, ChatGPT de escritorio, Codex, Cursor…) descarga los conjuntos de Harvard Dataverse y después busca,
-cuenta y lee los plenos en tu ordenador. No hace falta programar: se pide con palabras. Hace falta
+cuenta y lee los plenos en tu ordenador. No hace falta programar: se pide con palabras.
+
+En Claude Desktop, [descarga la extensión](https://github.com/rodrodr/parlaibero-tools/releases/latest/download/ParlaIbero.mcpb)
+y ábrela con doble clic: no hay que instalar nada más. En los demás programas hace falta
 [uv](https://docs.astral.sh/uv/getting-started/installation/); en Claude Code:
 
 ```bash
 claude mcp add parlaibero -s user -- uvx parlaibero-mcp
 ```
 
-En Claude Desktop, Cursor, Gemini CLI y la mayoría de clientes, este bloque en su configuración (las demás variantes
+En Cursor, Gemini CLI y la mayoría de clientes, este bloque en su configuración (las demás variantes
 están en el [README](../../mcp/README.md)):
 
 ```json

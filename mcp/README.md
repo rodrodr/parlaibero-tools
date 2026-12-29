@@ -16,7 +16,19 @@ first request to the checks that change the conclusion, with real results, and h
 
 ## Install
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/). The package is on
+**Claude Desktop, no terminal needed**
+
+1. [**Download the extension**](https://github.com/rodrodr/parlaibero-tools/releases/latest/download/ParlaIbero.mcpb) (Mac and Windows).
+2. Double-click it. If nothing happens, drag it into the Claude window.
+3. Click “Install” and ask, for example: *“Download El Salvador and tell me in which year water was discussed most on the floor”*.
+
+There is nothing else to install: Claude supplies Python. The first start takes a little longer, while it fetches the connector.
+
+- **To update**, download the extension again and open it.
+- **If you had already set it up by hand**, first remove its block from `claude_desktop_config.json`; otherwise it will appear twice.
+- **On Team or Enterprise accounts**, the organisation may block extensions. Ask for it to be allowed, or configure the server by hand.
+
+**Every other program** needs [uv](https://docs.astral.sh/uv/getting-started/installation/). The package is on
 [PyPI](https://pypi.org/project/parlaibero-mcp/); no clone is required. For the development version,
 replace `parlaibero-mcp` with `--from "git+https://github.com/rodrodr/parlaibero-tools#subdirectory=mcp" parlaibero-mcp`.
 
@@ -43,6 +55,12 @@ args = ["parlaibero-mcp"]
 
 ChatGPT on the web only accepts remote servers, so it cannot use this one.
 
+**VS Code**
+
+```bash
+code --add-mcp '{"name":"parlaibero","command":"uvx","args":["parlaibero-mcp"]}'
+```
+
 **OpenCode** (`~/.config/opencode/opencode.json`):
 
 ```json
@@ -54,7 +72,7 @@ ChatGPT on the web only accepts remote servers, so it cannot use this one.
 ```
 
 **Antigravity** (`~/.gemini/config/mcp_config.json`, or *MCP Servers → Manage → View raw config*),
-**Claude Desktop** (`claude_desktop_config.json`), **Cursor** (`~/.cursor/mcp.json`), **Gemini CLI**
+**Claude Desktop** without the extension (`claude_desktop_config.json`), **Cursor** (`~/.cursor/mcp.json`), **Gemini CLI**
 (`~/.gemini/settings.json`), **Windsurf** and most other clients use the same block:
 
 ```json

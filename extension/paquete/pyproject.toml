@@ -1,0 +1,16 @@
+# La extensión no lleva código propio: instala el conector publicado en PyPI, con su versión fijada.
+[project]
+name = "parlaibero-extension"
+version = "0.6.3"
+description = "Extensión de Claude que instala el conector parlaibero-mcp"
+requires-python = "==3.13.*"
+dependencies = ["parlaibero-mcp==0.6.3"]
+
+[tool.uv]
+package = false
+# cryptography dejó de publicar paquetes para Mac con Intel en la 49 (junio de 2026): ahí, la última que los trae.
+# En los demás, de la 49 en adelante: la 48 no los trae para Windows con ARM.
+constraint-dependencies = [
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "cryptography>=49; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]

@@ -24,7 +24,19 @@ Este repositorio ofrece dos cosas:
 
 ## 1 · Servidor MCP: consultar ParlaIbero desde un agente
 
-Requisito: [uv](https://docs.astral.sh/uv/getting-started/installation/) (instala Python si hace falta).
+**Claude Desktop, sin Terminal**
+
+1. [**Descargue la extensión**](https://github.com/rodrodr/parlaibero-tools/releases/latest/download/ParlaIbero.mcpb) (Mac y Windows).
+2. Ábrala con doble clic. Si no responde, arrástrela a la ventana de Claude.
+3. Pulse «Instalar» y pida, por ejemplo: *«Descarga El Salvador y dime en qué año se habló más del agua en el pleno»*.
+
+No hace falta instalar nada más: Claude pone Python. La primera vez tarda un poco, mientras baja el conector.
+
+- **Para actualizar**, descargue otra vez la extensión y ábrala.
+- **Si ya lo tenía configurado a mano**, quite antes su bloque de `claude_desktop_config.json`; si no, aparecerá dos veces.
+- **En cuentas Team o Enterprise**, la organización puede tener bloqueadas las extensiones. Pida que la autoricen o use la configuración a mano.
+
+**Los demás programas** necesitan [uv](https://docs.astral.sh/uv/getting-started/installation/), que instala Python si hace falta.
 
 **Claude Code**
 
@@ -32,7 +44,7 @@ Requisito: [uv](https://docs.astral.sh/uv/getting-started/installation/) (instal
 claude mcp add parlaibero -s user -- uvx parlaibero-mcp
 ```
 
-**Claude Desktop, Cursor, Antigravity, Gemini CLI y otros** (bloque `mcpServers` de su configuración; ChatGPT de escritorio, OpenCode y Codex, en [`mcp/README.md`](mcp/README.md)):
+**Cursor, Antigravity, Gemini CLI y otros** (bloque `mcpServers` de su configuración; ChatGPT de escritorio, VS Code, OpenCode y Codex, en [`mcp/README.md`](mcp/README.md)):
 
 ```json
 {
@@ -157,8 +169,10 @@ register of deputies. There is one dataset and one DOI per country in
 This repository provides:
 
 - **[`mcp/`](mcp/), an MCP server** that downloads the datasets and lets any MCP-capable agent
-  (Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI…) search, count and read them. Install it
-  in Claude Code with
+  (Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI…) search, count and read them.
+  In Claude Desktop, [**download the extension**](https://github.com/rodrodr/parlaibero-tools/releases/latest/download/ParlaIbero.mcpb)
+  and double-click it: no terminal, nothing else to install. In Claude Code, with
+  [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run
   `claude mcp add parlaibero -s user -- uvx parlaibero-mcp`.
   See [`mcp/README.md`](mcp/README.md) for other clients, and the [tutorial](https://tools.parlaibero.es/#en)
   for four complete studies with real requests, results and checks, and a card for each tool.
@@ -209,6 +223,9 @@ con aspecto de credencial.
 cd mcp && rm -rf dist && uv build --out-dir dist && uvx twine check dist/*
 cd .. && set -a && source .env && set +a && cd mcp && uv publish dist/*
 ```
+
+Después, la extensión de Claude Desktop, que baja el conector de PyPI (ver [`extension/README.md`](extension/README.md)).
+**Toda *release* nueva debe llevar `ParlaIbero.mcpb`**: el enlace de descarga de la web y de los README apunta a la última.
 
 `.env` (fuera de git) contiene `UV_PUBLISH_TOKEN`. Una versión publicada no se puede volver a subir:
 cualquier corrección sale con un número nuevo.

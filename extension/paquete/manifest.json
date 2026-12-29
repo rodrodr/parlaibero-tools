@@ -1,0 +1,188 @@
+{
+  "manifest_version": "0.4",
+  "version": "0.6.3",
+  "name": "parlaibero",
+  "display_name": "ParlaIbero",
+  "description": "Los debates de 16 parlamentos de América Latina, España y Portugal, para preguntarles con sus palabras",
+  "long_description": "Pregunte, con sus palabras, por lo que se ha dicho en el pleno de 16 parlamentos: Argentina, Brasil, Chile, Colombia, Costa Rica, Ecuador, El Salvador, España, Guatemala, México, Panamá, Paraguay, Perú, Portugal, República Dominicana y Uruguay.\n\n**Para empezar.** Escriba, por ejemplo: «Descarga El Salvador y dime en qué año se habló más del agua en su pleno».\n\n**Qué se guarda en su equipo.** Los debates que descargue, desde Harvard Dataverse, en la carpeta `.parlaibero` de su usuario. El Salvador baja unos 100 MB y ocupa unos 225. Los países grandes bajan más de 1 GB cada uno, y ocupan más del doble.\n\n**Qué sale de su equipo.** Su pregunta, y lo que Claude lee para contestarla, le llegan a Anthropic, como en cualquier conversación. A ParlaIbero no le llega nada.\n\n**Antes de citar.** Un asistente puede equivocarse. ParlaIbero no es el registro oficial: vale el Diario de cada cámara.\n\nDatos: CC BY 4.0. Programa: MIT. Proyecto PID2022-141706NB-C22 financiado por MICIU/AEI/10.13039/501100011033 y por FEDER, UE.",
+  "author": {
+    "name": "Rodrigo Rodrigues-Silveira",
+    "url": "https://parlaibero.es/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rodrodr/parlaibero-tools"
+  },
+  "homepage": "https://parlaibero.es/",
+  "documentation": "https://tools.parlaibero.es/",
+  "support": "https://github.com/rodrodr/parlaibero-tools/issues",
+  "keywords": [
+    "parlamento",
+    "debates",
+    "diarios de sesiones",
+    "América Latina",
+    "España",
+    "Portugal",
+    "corpus"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "src/server.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "list_countries",
+      "description": "Los 16 países: qué hay y qué está ya descargado"
+    },
+    {
+      "name": "download_country",
+      "description": "Descarga un país desde Harvard Dataverse"
+    },
+    {
+      "name": "import_from_folder",
+      "description": "Carga los archivos que usted haya descargado a mano"
+    },
+    {
+      "name": "get_documentation",
+      "description": "Documentación de cada país, con sus limitaciones conocidas"
+    },
+    {
+      "name": "how_to_cite",
+      "description": "La cita de cada conjunto de datos, con su DOI y su versión"
+    },
+    {
+      "name": "describe_data",
+      "description": "Las tablas y sus columnas"
+    },
+    {
+      "name": "coverage",
+      "description": "La base antes de leer una tendencia: sesiones, palabras y años con pocos datos"
+    },
+    {
+      "name": "ngram_viewer",
+      "description": "Palabras y frases a lo largo del tiempo, con su gráfico"
+    },
+    {
+      "name": "term_counter",
+      "description": "Cuántas veces se dice un término, quién lo dice y cuándo aparece por primera vez"
+    },
+    {
+      "name": "term_frequency",
+      "description": "Un término por año, país, partido, sexo, orador o sesión"
+    },
+    {
+      "name": "share_of_voice",
+      "description": "Cuánto habla cada grupo frente a su peso en la cámara"
+    },
+    {
+      "name": "distinctive_words",
+      "description": "Las palabras que más distinguen a dos grupos"
+    },
+    {
+      "name": "kwic",
+      "description": "Un término en su contexto, línea a línea"
+    },
+    {
+      "name": "collocations",
+      "description": "Las palabras que acompañan a un término"
+    },
+    {
+      "name": "search_text",
+      "description": "Busca pasajes en los debates"
+    },
+    {
+      "name": "get_intervention",
+      "description": "Lee una intervención completa, con las de alrededor"
+    },
+    {
+      "name": "get_session",
+      "description": "Lee una sesión"
+    },
+    {
+      "name": "query_sql",
+      "description": "Consultas SQL de solo lectura"
+    },
+    {
+      "name": "export_result",
+      "description": "Guarda un resultado como tabla (CSV o Parquet)"
+    },
+    {
+      "name": "query_log",
+      "description": "Todo lo consultado y la nota de métodos"
+    },
+    {
+      "name": "library_create",
+      "description": "Reúne las intervenciones de un tema, un periodo o un grupo"
+    },
+    {
+      "name": "library_describe",
+      "description": "Qué hay en una biblioteca, antes de comparar"
+    },
+    {
+      "name": "library_edit",
+      "description": "Añade o quita intervenciones de una biblioteca"
+    },
+    {
+      "name": "library_combine",
+      "description": "Une, cruza o resta dos bibliotecas"
+    },
+    {
+      "name": "library_rebuild",
+      "description": "Rehace una biblioteca con una edición nueva de los datos"
+    },
+    {
+      "name": "library_export",
+      "description": "Lleva una biblioteca al Diarios Explorer"
+    },
+    {
+      "name": "library_import",
+      "description": "Trae una biblioteca del Diarios Explorer"
+    },
+    {
+      "name": "library_delete",
+      "description": "Borra una biblioteca"
+    },
+    {
+      "name": "cooccurrence_network",
+      "description": "Red de palabras: los temas de una biblioteca"
+    },
+    {
+      "name": "comention_network",
+      "description": "Red de actores que se mencionan juntos"
+    },
+    {
+      "name": "mention_network",
+      "description": "Red de quién nombra a quién en el pleno"
+    },
+    {
+      "name": "theme_dossier",
+      "description": "Las pruebas para leer cada tema de una red"
+    },
+    {
+      "name": "check_codebook",
+      "description": "Comprueba las citas y el acuerdo de un libro de códigos"
+    },
+    {
+      "name": "theme_report",
+      "description": "Informe que interpreta los temas de una red"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ]
+  }
+}
