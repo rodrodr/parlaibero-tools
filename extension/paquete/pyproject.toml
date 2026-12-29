@@ -1,10 +1,10 @@
 # La extensión no lleva código propio: instala el conector publicado en PyPI, con su versión fijada.
 [project]
 name = "parlaibero-extension"
-version = "0.6.3"
+version = "0.6.4"
 description = "Extensión de Claude que instala el conector parlaibero-mcp"
 requires-python = "==3.13.*"
-dependencies = ["parlaibero-mcp==0.6.3"]
+dependencies = ["parlaibero-mcp==0.6.4"]
 
 [tool.uv]
 package = false

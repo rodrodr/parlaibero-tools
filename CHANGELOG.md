@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.4 · 2026-12-29
+## 0.6.4 · 2026-12-29 · publicada en PyPI
 
 **The data can be downloaded when Harvard Dataverse is down.** Until now every download, the catalogue, the
 documentation and the citations failed with it (under maintenance it answers with a web page, and the error said
