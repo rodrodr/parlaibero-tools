@@ -38,7 +38,7 @@ class ChecksumError(IOError):
 _FAILURES = (httpx.HTTPError, ValueError, KeyError, TypeError, ChecksumError)
 
 
-def _client(timeout: float = 60.0) -> httpx.Client:
+def _client(timeout: float = 25.0) -> httpx.Client:
     return httpx.Client(headers=_HEADERS, follow_redirects=True, timeout=httpx.Timeout(timeout, connect=10.0))
 
 
@@ -190,7 +190,7 @@ def _stream(url: str, dest: Path, md5: str | None, progress: Callable[[int, int 
     done = 0
     unzip = zlib.decompressobj(31) if gzip else None
     try:
-        with _client(timeout=600.0) as c, c.stream("GET", url) as r:
+        with _client(timeout=60.0) as c, c.stream("GET", url) as r:
             r.raise_for_status()
             if total is None and "Content-Length" in r.headers:
                 total = int(r.headers["Content-Length"])

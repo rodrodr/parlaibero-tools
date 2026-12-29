@@ -165,3 +165,13 @@ def test_both_down_says_so(server):
     server.mode, server.index = "maintenance", None
     with pytest.raises(RuntimeError, match="neither is the mirror"):
         dataverse.summary(DOI)
+
+
+def test_when_dataverse_is_back_nothing_is_downloaded_again(server, monkeypatch):
+    server.mode = "maintenance"
+    store.download_country("SV")
+    server.mode = "healthy"
+    monkeypatch.setattr(dataverse, "_down_until", 0.0)
+    dataverse._CACHE.clear()
+    server.seen.clear()
+    assert store.download_country("SV")["downloaded_files"] == [] and not mirrored(server)

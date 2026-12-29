@@ -227,5 +227,10 @@ cd .. && set -a && source .env && set +a && cd mcp && uv publish dist/*
 Después, la extensión de Claude Desktop, que baja el conector de PyPI (ver [`extension/README.md`](extension/README.md)).
 **Toda *release* nueva debe llevar `ParlaIbero.mcpb`**: el enlace de descarga de la web y de los README apunta a la última.
 
+**Al publicar datos nuevos en Dataverse**, hay que actualizar también la copia que usan los conectores cuando Dataverse
+no responde: `uv run construir.py --publicar` en
+[`parlaibero-datos`](https://github.com/rodrodr/parlaibero-datos#al-publicar-una-versión-nueva-en-dataverse). No hace
+falta una versión nueva del conector.
+
 `.env` (fuera de git) contiene `UV_PUBLISH_TOKEN`. Una versión publicada no se puede volver a subir:
 cualquier corrección sale con un número nuevo.
